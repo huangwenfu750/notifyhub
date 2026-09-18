@@ -2,7 +2,7 @@ module github.com/notifyhub/notifyhub-example-go
 
 go 1.24.0
 
-require github.com/huangwenfu750/notifyhub/sdks/go v0.0.0
+require github.com/huangwenfu750/notifyhub/sdks/go v0.1.1
 
 require (
 	golang.org/x/net v0.48.0 // indirect
