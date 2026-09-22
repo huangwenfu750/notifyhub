@@ -68,6 +68,7 @@ $ client.subscribe(["alert.*"], handler)
   padding: 76px 0 96px;
   border-bottom: 1px solid var(--border);
   background: linear-gradient(180deg, #0b1020 0%, #0e1528 100%);
+  scroll-margin-top: -76px;
 }
 
 .glow {

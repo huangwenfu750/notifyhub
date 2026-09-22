@@ -81,6 +81,9 @@ pre,
 
 .section {
   padding: 92px 0;
+  /* 锚点跳转时抵消自身上内边距，避免 nav 下方留出大块空白
+     （与 html 的 scroll-padding-top: 84px 配合，内容统一落在 nav 下方约 18px） */
+  scroll-margin-top: -92px;
 }
 
 .section-head {
@@ -198,6 +201,7 @@ pre.code {
   }
   .section {
     padding: 64px 0;
+    scroll-margin-top: -64px;
   }
 }
 

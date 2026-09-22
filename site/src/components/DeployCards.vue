@@ -15,19 +15,35 @@ function setup() {
   requestAnimationFrame(() => {
     const distance = track.value.scrollWidth - window.innerWidth
     if (distance <= 0) return // 视口足够宽，三卡已经全显示，不需要水平滚动
-    tween = gsap.to(track.value, {
-      x: -distance,
-      ease: 'none',
+    const step = distance / 2 // 卡1→卡2、卡2→卡3 各走一半
+
+    // 分段 timeline：每张卡先停留，再滑向下一张；滚动总距离拉长到位移的 2 倍，节奏更慢
+    tween = gsap.timeline({
+      defaults: { ease: 'none' },
       scrollTrigger: {
         trigger: stage.value,
         start: 'top top',
-        end: () => `+=${distance}`,
-        scrub: 0.6,
+        end: () => `+=${distance * 2}`,
+        scrub: 1.2,
         pin: true,
         anticipatePin: 1,
         invalidateOnRefresh: true,
+        // 停下来时吸附到三张卡各自的展示位
+        snap: {
+          snapTo: [0.09, 0.5, 0.91, 1],
+          duration: { min: 0.3, max: 0.9 },
+          delay: 0.08,
+          ease: 'power1.inOut',
+        },
       },
     })
+
+    tween
+      .to(track.value, { x: 0, duration: 0.9 }) // 卡 1 停留
+      .to(track.value, { x: -step, duration: 1.1, ease: 'power2.inOut' }) // 滑到卡 2
+      .to(track.value, { x: -step, duration: 0.9 }) // 卡 2 停留
+      .to(track.value, { x: -distance, duration: 1.1, ease: 'power2.inOut' }) // 滑到卡 3
+      .to(track.value, { x: -distance, duration: 0.9 }) // 卡 3 停留
   })
 }
 
@@ -76,6 +92,7 @@ onBeforeUnmount(() => {
   background: linear-gradient(180deg, #0e1528, #0b1020);
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
+  scroll-margin-top: -24px;
 }
 
 .stage {
