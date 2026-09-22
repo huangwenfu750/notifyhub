@@ -90,7 +90,7 @@ onBeforeUnmount(() => {
   left: 0;
   right: 0;
   z-index: 2;
-  padding: 96px 0 0;
+  padding: 24px 0 0;
   pointer-events: none;
 }
 
@@ -102,7 +102,7 @@ onBeforeUnmount(() => {
   display: flex;
   gap: 24px;
   padding: 0 24px;
-  padding-top: 320px;
+  padding-top: 220px;
   padding-bottom: 48px;
   height: 100%;
   align-items: stretch;
@@ -110,8 +110,9 @@ onBeforeUnmount(() => {
 }
 
 .dep {
-  flex: 0 0 calc((100vw - 72px - 48px) / 3);
-  max-width: 480px;
+  /* 每张卡宽度 = 视口 ~60%，让 track 自然比 viewport 宽出 ~2 张卡的滚动距离 */
+  flex: 0 0 min(560px, calc(60vw - 24px));
+  max-width: 600px;
   min-width: 320px;
   padding: 24px;
   border-radius: var(--radius);
