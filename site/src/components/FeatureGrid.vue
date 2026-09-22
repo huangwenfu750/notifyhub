@@ -5,7 +5,7 @@ import { features } from '../data/content.js'
 <template>
   <section id="features" class="section">
     <div class="container">
-      <div class="section-head">
+      <div class="section-head" data-section-head>
         <span class="eyebrow">特性</span>
         <h2>为「把告警发出去」这一件事做扎实</h2>
         <p>
@@ -13,7 +13,7 @@ import { features } from '../data/content.js'
         </p>
       </div>
 
-      <div class="grid">
+      <div class="grid" data-batch>
         <article v-for="f in features" :key="f.title" class="feat">
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" v-html="f.icon"></svg>
           <h3>{{ f.title }}</h3>

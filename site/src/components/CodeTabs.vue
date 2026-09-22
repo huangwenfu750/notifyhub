@@ -10,7 +10,7 @@ const current = computed(() => sdkTabs.find((t) => t.id === active.value))
 <template>
   <section id="sdk" class="section">
     <div class="container">
-      <div class="section-head">
+      <div class="section-head" data-section-head>
         <span class="eyebrow">SDK</span>
         <h2>五种语言，一套调用</h2>
         <p>
@@ -18,7 +18,7 @@ const current = computed(() => sdkTabs.find((t) => t.id === active.value))
         </p>
       </div>
 
-      <div class="tabs">
+      <div class="tabs" data-stagger-list>
         <button
           v-for="t in sdkTabs"
           :key="t.id"
@@ -30,7 +30,7 @@ const current = computed(() => sdkTabs.find((t) => t.id === active.value))
         </button>
       </div>
 
-      <div class="panel">
+      <div class="panel" data-batch>
         <div class="install">
           <span class="install-label">安装</span>
           <code class="mono">{{ current.install }}</code>

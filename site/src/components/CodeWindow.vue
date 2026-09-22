@@ -6,9 +6,14 @@ const props = defineProps({
   title: { type: String, default: '' },
   code: { type: String, required: true },
   lang: { type: String, default: 'bash' },
+  typing: { type: Boolean, default: false },
 })
 
 const html = computed(() => highlight(props.code, props.lang))
+
+const lines = computed(() =>
+  props.typing ? props.code.split('\n') : null
+)
 </script>
 
 <template>
@@ -19,7 +24,15 @@ const html = computed(() => highlight(props.code, props.lang))
       </span>
       <span class="title mono">{{ title }}</span>
     </div>
-    <pre class="code"><code v-html="html"></code></pre>
+    <pre v-if="!typing" class="code"><code v-html="html"></code></pre>
+    <pre v-else class="code typing" data-typing>
+<code><span
+  v-for="(l, i) in lines"
+  :key="i"
+  class="line"
+  data-typing-line
+  v-html="highlight(l, lang) || '&nbsp;'"
+></span></code></pre>
   </div>
 </template>
 
@@ -64,5 +77,10 @@ const html = computed(() => highlight(props.code, props.lang))
   border-radius: 0;
   background: transparent;
   padding: 18px 20px;
+}
+
+.typing .line {
+  display: block;
+  min-height: 1.6em;
 }
 </style>

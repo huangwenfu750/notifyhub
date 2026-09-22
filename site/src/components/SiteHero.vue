@@ -1,6 +1,10 @@
 <script setup>
+import { defineAsyncComponent } from 'vue'
 import CodeWindow from './CodeWindow.vue'
 import { VERSION, REPO_URL, platforms } from '../data/content.js'
+
+// Three.js 体积大，单独拆 chunk，首屏文字先渲染，canvas 随后补上
+const HeroCanvas = defineAsyncComponent(() => import('./HeroCanvas.vue'))
 
 const term = `$ ./server/build/install/server/bin/server --config config.yaml
 [main] INFO io.notifyhub.Server - NotifyHub ${VERSION} 已启动，监听 0.0.0.0:9987
@@ -17,12 +21,13 @@ $ client.subscribe(["alert.*"], handler)
 
 <template>
   <section id="top" class="hero">
+    <HeroCanvas />
     <div class="glow" aria-hidden="true"></div>
     <div class="grid-bg" aria-hidden="true"></div>
 
     <div class="container hero-inner">
-      <div class="copy">
-        <div class="badges">
+      <div class="copy" data-hero>
+        <div class="badges" data-hero-stagger>
           <span class="badge">v{{ VERSION }}</span>
           <span class="badge">MIT</span>
           <span class="badge">proto3 + gRPC</span>
@@ -43,14 +48,14 @@ $ client.subscribe(["alert.*"], handler)
           </a>
         </div>
 
-        <div class="platforms">
+        <div class="platforms" data-hero-stagger>
           <span class="label">投递到</span>
           <span v-for="p in platforms" :key="p" class="chip">{{ p }}</span>
         </div>
       </div>
 
-      <div class="visual">
-        <CodeWindow title="terminal — notifyhub" :code="term" lang="bash" />
+      <div class="visual" data-hero-terminal>
+        <CodeWindow title="terminal — notifyhub" :code="term" lang="bash" typing />
       </div>
     </div>
   </section>
@@ -71,6 +76,7 @@ $ client.subscribe(["alert.*"], handler)
   background: radial-gradient(760px 380px at 78% -6%, rgba(65, 209, 165, 0.16), transparent 70%),
     radial-gradient(680px 340px at 8% -2%, rgba(91, 141, 239, 0.18), transparent 70%);
   pointer-events: none;
+  z-index: 1;
 }
 
 .grid-bg {
@@ -81,10 +87,12 @@ $ client.subscribe(["alert.*"], handler)
   background-size: 46px 46px;
   mask-image: radial-gradient(900px 460px at 50% 0%, #000 40%, transparent 100%);
   pointer-events: none;
+  z-index: 2;
 }
 
 .hero-inner {
   position: relative;
+  z-index: 3;
   display: grid;
   grid-template-columns: 1.05fr 1fr;
   gap: 56px;
@@ -152,6 +160,39 @@ h1 {
   color: var(--muted);
   border: 1px solid var(--border);
   background: rgba(255, 255, 255, 0.03);
+  transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+  animation: chipFloat 4.4s ease-in-out infinite;
+}
+
+.chip:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.chip:nth-child(3) {
+  animation-delay: 0.6s;
+}
+.chip:nth-child(4) {
+  animation-delay: 1.0s;
+}
+
+.chip:hover {
+  color: var(--brand);
+  border-color: rgba(65, 209, 165, 0.4);
+  background: rgba(65, 209, 165, 0.08);
+}
+
+@keyframes chipFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chip {
+    animation: none;
+  }
 }
 
 @media (max-width: 900px) {

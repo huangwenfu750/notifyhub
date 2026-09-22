@@ -20,7 +20,7 @@ async function copy(row) {
 <template>
   <section id="install" class="section">
     <div class="container">
-      <div class="section-head">
+      <div class="section-head" data-section-head>
         <span class="eyebrow">安装</span>
         <h2>各语言取包方式</h2>
         <p>
@@ -37,7 +37,7 @@ async function copy(row) {
               <th>来源</th>
             </tr>
           </thead>
-          <tbody>
+          <tbody data-stagger-list>
             <tr v-for="r in installRows" :key="r.lang">
               <td class="lang">{{ r.lang }}</td>
               <td>

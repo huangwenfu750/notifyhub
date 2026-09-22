@@ -6,7 +6,7 @@ import { deployCards } from '../data/content.js'
 <template>
   <section id="deploy" class="section">
     <div class="container">
-      <div class="section-head">
+      <div class="section-head" data-section-head>
         <span class="eyebrow">部署</span>
         <h2>三种形态，任选其一</h2>
         <p>
@@ -14,7 +14,7 @@ import { deployCards } from '../data/content.js'
         </p>
       </div>
 
-      <div class="grid">
+      <div class="grid" data-batch>
         <article v-for="d in deployCards" :key="d.title" class="dep">
           <h3>{{ d.title }}</h3>
           <p class="desc">{{ d.desc }}</p>

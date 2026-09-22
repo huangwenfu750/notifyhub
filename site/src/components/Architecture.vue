@@ -13,7 +13,7 @@ const internals = ['队列', '重试', '限流', '去重', '死信']
 <template>
   <section id="architecture" class="section">
     <div class="container">
-      <div class="section-head">
+      <div class="section-head" data-section-head>
         <span class="eyebrow">架构</span>
         <h2>一个进程，把消息从任意客户端送到任意平台</h2>
         <p>
@@ -22,7 +22,7 @@ const internals = ['队列', '重试', '限流', '去重', '死信']
       </div>
 
       <div class="diagram">
-        <div class="col">
+        <div class="col" data-arch-side="left">
           <div class="col-title">客户端 SDK</div>
           <div class="nodes">
             <span v-for="c in clients" :key="c" class="node">{{ c }}</span>
@@ -35,7 +35,7 @@ const internals = ['队列', '重试', '限流', '去重', '死信']
           <span class="line"></span>
         </div>
 
-        <div class="col server">
+        <div class="col server" data-server-glow>
           <div class="col-title">NotifyHub Server</div>
           <div class="rpcs">
             <div v-for="r in rpcs" :key="r.name" class="rpc">
@@ -54,7 +54,7 @@ const internals = ['队列', '重试', '限流', '去重', '死信']
           <span class="line"></span>
         </div>
 
-        <div class="col">
+        <div class="col" data-arch-side="right">
           <div class="col-title">推送平台</div>
           <div class="nodes">
             <span v-for="p in platforms" :key="p" class="node accent">{{ p }}</span>

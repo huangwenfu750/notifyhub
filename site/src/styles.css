@@ -29,6 +29,11 @@
   box-sizing: border-box;
 }
 
+html,
+body {
+  overflow-x: clip;
+}
+
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 84px;
@@ -194,4 +199,17 @@ pre.code {
   .section {
     padding: 64px 0;
   }
+}
+
+/* 防止 grid 子项被内部内容撑开导致横向滚动 */
+.hero-inner > *,
+.step > *,
+.dep > *,
+.panel > *,
+.diagram > *,
+.feature-grid > *,
+.feature-grid .feat,
+.deploy-grid > *,
+.install-row > * {
+  min-width: 0;
 }

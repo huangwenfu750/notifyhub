@@ -6,13 +6,13 @@ import { quickSteps } from '../data/content.js'
 <template>
   <section id="start" class="section alt">
     <div class="container">
-      <div class="section-head">
+      <div class="section-head" data-section-head>
         <span class="eyebrow">快速开始</span>
         <h2>三步跑通第一条通知</h2>
         <p>从克隆仓库到钉钉群里收到消息，通常五分钟以内。</p>
       </div>
 
-      <div class="steps">
+      <div class="steps" data-stagger-list>
         <div v-for="s in quickSteps" :key="s.n" class="step">
           <div class="text">
             <span class="num mono">{{ s.n }}</span>
