@@ -1,20 +1,64 @@
 <script setup>
+import { onMounted, onBeforeUnmount, ref } from 'vue'
+import gsap from 'gsap'
+import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import CodeWindow from './CodeWindow.vue'
 import { deployCards } from '../data/content.js'
+
+const stage = ref(null)
+const track = ref(null)
+let tween
+
+function setup() {
+  if (!stage.value || !track.value) return
+  // 等一帧，让布局与字体先稳定，再算横向距离
+  requestAnimationFrame(() => {
+    const distance = track.value.scrollWidth - window.innerWidth
+    if (distance <= 0) return // 视口足够宽，三卡已经全显示，不需要水平滚动
+    tween = gsap.to(track.value, {
+      x: -distance,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: stage.value,
+        start: 'top top',
+        end: () => `+=${distance}`,
+        scrub: 0.6,
+        pin: true,
+        anticipatePin: 1,
+        invalidateOnRefresh: true,
+      },
+    })
+  })
+}
+
+onMounted(() => {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  setup()
+})
+
+onBeforeUnmount(() => {
+  tween?.scrollTrigger?.kill()
+  tween?.kill()
+})
 </script>
 
 <template>
-  <section id="deploy" class="section">
-    <div class="container">
-      <div class="section-head" data-section-head>
-        <span class="eyebrow">部署</span>
-        <h2>三种形态，任选其一</h2>
-        <p>
-          都是同一个进程。差别只在于你把构建放在本地、容器还是 CI 里。
-        </p>
+  <section id="deploy" class="section deploy">
+    <div ref="stage" class="stage">
+      <div class="head">
+        <div class="container">
+          <div class="section-head" data-section-head>
+            <span class="eyebrow">部署</span>
+            <h2>三种形态，任选其一</h2>
+            <p>
+              都是同一个进程。差别只在于你把构建放在本地、容器还是 CI 里。
+              下拉查看全部三种方案 ——
+            </p>
+          </div>
+        </div>
       </div>
 
-      <div class="grid" data-batch>
+      <div ref="track" class="track" data-batch>
         <article v-for="d in deployCards" :key="d.title" class="dep">
           <h3>{{ d.title }}</h3>
           <p class="desc">{{ d.desc }}</p>
@@ -26,33 +70,84 @@ import { deployCards } from '../data/content.js'
 </template>
 
 <style scoped>
-.grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
-  align-items: start;
+.deploy {
+  position: relative;
+  padding: 0;
+  background: linear-gradient(180deg, #0e1528, #0b1020);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.stage {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.head {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  padding: 96px 0 0;
+  pointer-events: none;
+}
+
+.head .container {
+  pointer-events: auto;
+}
+
+.track {
+  display: flex;
+  gap: 24px;
+  padding: 0 24px;
+  padding-top: 320px;
+  padding-bottom: 48px;
+  height: 100%;
+  align-items: stretch;
+  will-change: transform;
 }
 
 .dep {
+  flex: 0 0 calc((100vw - 72px - 48px) / 3);
+  max-width: 480px;
+  min-width: 320px;
   padding: 24px;
   border-radius: var(--radius);
   border: 1px solid var(--border);
   background: linear-gradient(180deg, var(--panel), var(--bg-soft));
 }
 
-h3 {
+.dep h3 {
   font-size: 17px;
 }
 
-.desc {
+.dep .desc {
   margin: 10px 0 16px;
   font-size: 14.5px;
   color: var(--muted);
 }
 
-@media (max-width: 940px) {
-  .grid {
-    grid-template-columns: 1fr;
+/* 移动端取消横向滚动，回到垂直堆叠 */
+@media (max-width: 900px) {
+  .stage {
+    height: auto;
+    overflow: visible;
+  }
+  .head {
+    position: relative;
+    padding: 64px 0 24px;
+  }
+  .track {
+    flex-direction: column;
+    padding: 0 24px 48px;
+    height: auto;
+    transform: none !important;
+  }
+  .dep {
+    flex: 0 0 auto;
+    max-width: none;
   }
 }
 </style>
