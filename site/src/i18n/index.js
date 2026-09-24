@@ -29,6 +29,11 @@ export const locale = ref(detectLocale())
 export const content = computed(() => messages[locale.value])
 
 /**
+ * 文档数据量大（中英各一份），由 DocsView 按需动态 import，
+ * 避免把整份文档塞进主包。这里不静态引入。
+ */
+
+/**
  * 按路径取文案，如 t('nav.features')。
  * 渲染期间读取了 locale.value，因此语言切换会自动触发重渲染。
  */

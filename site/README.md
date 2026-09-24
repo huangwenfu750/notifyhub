@@ -31,11 +31,19 @@ site/
    ├─ App.vue
    ├─ main.js
    ├─ styles.css                 # 全局变量、按钮、代码块、卡片
+   ├─ router.js                  # hash 路由（GitHub Pages 无 SPA fallback，只能用 hash）
+   ├─ views/
+   │  ├─ HomeView.vue            # 首页各 section
+   │  └─ DocsView.vue            # 文档页（侧边栏 + 正文）
+   ├─ components/DocBlocks.vue   # 把 docs 数据里的 block 渲染成段落/代码/表格/列表
    ├─ i18n/
    │  ├─ index.js                # locale ref / t() / setLocale() / localStorage 持久化
-   │  └─ messages/
-   │     ├─ zh.js                # 中文文案 + 内容数据（默认语言）
-   │     └─ en.js                # 英文文案 + 内容数据
+   │  ├─ messages/
+   │  │  ├─ zh.js                # 中文文案 + 内容数据（默认语言）
+   │  │  └─ en.js                # 英文文案 + 内容数据
+   │  └─ docs/
+   │     ├─ zh.js                # 三份文档的结构化数据（按需 import，不进主包）
+   │     └─ en.js
    ├─ data/icons.js              # 语言无关的图标路径
    ├─ composables/useReveal.js   # GSAP 入场与滚动动画
    ├─ utils/highlight.js         # 轻量语法高亮，不引第三方库
@@ -52,6 +60,24 @@ site/
       ├─ HeroCanvas.vue          # Three.js 背景
       └─ CodeWindow.vue          # 带标题栏的代码窗口
 ```
+
+## 文档页
+
+顶部导航「文档」进入 `#/docs`。hash 路由是刻意的：GitHub Pages 不做 SPA fallback，
+`/docs/usage` 这种路径刷新会 404，而 `#/docs/usage` 可以直接刷新和分享。
+
+三份文档对应仓库里的 `docs/*.md`，内容结构化成 block 数据（段落 / 代码 / 表格 / 列表 / 提示），
+由 `DocBlocks.vue` 渲染，代码块复用首页的高亮与窗口样式。
+
+| 路由 | 内容 |
+|---|---|
+| `#/docs` | 文档首页：三份文档卡片 + 仓库原文链接 |
+| `#/docs/usage` | 使用说明：启动、最小配置、核心概念、SDK、运行时管理、排错、已知边界 |
+| `#/docs/config` | 配置手册：server / auth / defaults / platforms[] |
+| `#/docs/protocol` | 协议参考：六个方法、鉴权、投递语义、渠道加签 |
+
+文档数据（中英各 ~17KB）由 DocsView 动态 import，不进主包。
+侧边栏章节跳转走 JS 滚动而不是锚点 —— hash 已被路由占用。
 
 ## 多语言
 

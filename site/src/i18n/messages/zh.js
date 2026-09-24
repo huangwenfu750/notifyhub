@@ -13,6 +13,7 @@ export default {
     sdk: 'SDK',
     start: '快速开始',
     deploy: '部署',
+    docs: '文档',
     github: 'GitHub',
   },
 

@@ -13,6 +13,7 @@ export default {
     sdk: 'SDK',
     start: 'Quick start',
     deploy: 'Deploy',
+    docs: 'Docs',
     github: 'GitHub',
   },
 

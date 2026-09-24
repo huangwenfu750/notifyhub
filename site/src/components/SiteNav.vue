@@ -1,13 +1,17 @@
 <script setup>
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { t, content, locale, toggleLocale } from '../i18n/index.js'
+import { route, isDocsPath } from '../router.js'
 
 const links = computed(() => [
   { href: '#features', text: t('nav.features') },
   { href: '#sdk', text: t('nav.sdk') },
   { href: '#start', text: t('nav.start') },
   { href: '#deploy', text: t('nav.deploy') },
+  { href: '#/docs', text: t('nav.docs'), router: true },
 ])
+
+const onDocs = computed(() => isDocsPath(route.value))
 
 // 按钮上显示的是「切过去的那门语言」
 const switchLabel = computed(() => (locale.value === 'zh' ? 'EN' : '中文'))
@@ -38,7 +42,12 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
       </a>
 
       <nav class="links">
-        <a v-for="l in links" :key="l.href" :href="l.href">{{ l.text }}</a>
+        <a
+          v-for="l in links"
+          :key="l.href"
+          :href="l.href"
+          :class="{ on: l.router && onDocs }"
+        >{{ l.text }}</a>
       </nav>
 
       <button class="lang-switch" :title="switchTitle" :aria-label="switchTitle" @click="toggleLocale">
@@ -106,6 +115,10 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
 
 .links a:hover {
   color: var(--text);
+}
+
+.links a.on {
+  color: var(--brand);
 }
 
 .nav-cta {
