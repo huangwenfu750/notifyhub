@@ -1,6 +1,6 @@
 <script setup>
 import { ref } from 'vue'
-import { installRows, RELEASES_URL } from '../data/content.js'
+import { t, content } from '../i18n/index.js'
 
 const copied = ref('')
 
@@ -21,29 +21,27 @@ async function copy(row) {
   <section id="install" class="section">
     <div class="container">
       <div class="section-head" data-section-head>
-        <span class="eyebrow">安装</span>
-        <h2>各语言取包方式</h2>
-        <p>
-          服务端发行版在 Releases 提供自带 JRE 与精简版两种包，各带 .sha256 校验文件。
-        </p>
+        <span class="eyebrow">{{ t('install.eyebrow') }}</span>
+        <h2>{{ t('install.title') }}</h2>
+        <p>{{ t('install.desc') }}</p>
       </div>
 
       <div class="table-wrap">
         <table>
           <thead>
             <tr>
-              <th>语言</th>
-              <th>安装</th>
-              <th>来源</th>
+              <th>{{ t('install.th.lang') }}</th>
+              <th>{{ t('install.th.cmd') }}</th>
+              <th>{{ t('install.th.source') }}</th>
             </tr>
           </thead>
           <tbody data-stagger-list>
-            <tr v-for="r in installRows" :key="r.lang">
+            <tr v-for="r in content.install.rows" :key="r.lang">
               <td class="lang">{{ r.lang }}</td>
               <td>
                 <div class="cmd">
                   <code class="mono">{{ r.cmd }}</code>
-                  <button class="copy" :title="`复制 ${r.lang} 安装命令`" @click="copy(r)">
+                  <button class="copy" :title="`${r.lang} · ${t('install.copyHint')}`" @click="copy(r)">
                     <svg v-if="copied !== r.lang" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
                       <rect x="9" y="9" width="11" height="11" rx="2" />
                       <path d="M5 15V5a2 2 0 0 1 2-2h8" />
@@ -61,8 +59,8 @@ async function copy(row) {
       </div>
 
       <p class="foot">
-        服务端发行版：
-        <a :href="RELEASES_URL" target="_blank" rel="noopener">GitHub Releases</a>
+        {{ t('install.releasesNote') }}
+        <a :href="content.meta.releases" target="_blank" rel="noopener">{{ t('install.releasesLink') }}</a>
       </p>
     </div>
   </section>

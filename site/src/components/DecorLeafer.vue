@@ -1,10 +1,13 @@
 <script setup>
-import { ref, onMounted, onBeforeUnmount } from 'vue'
-import { Leafer, Ellipse, Line, Rect, Text, Group } from 'leafer-ui'
+import { ref, watch, onMounted, onBeforeUnmount } from 'vue'
+import { Leafer, Ellipse, Line, Text, Group } from 'leafer-ui'
+import { t, locale } from '../i18n/index.js'
 
 const root = ref(null)
 let leafer = null
 let rafId = null
+let titleNode = null
+let tagsNode = null
 const dots = []
 const DOTS_N = 14
 
@@ -60,16 +63,15 @@ function init() {
     })
   )
 
-  // 标签
-  leafer.add(
-    new Text({
-      x: 22,
-      y: 14,
-      fill: 'rgba(65, 209, 165, 0.7)',
-      text: '// leafer.js · 推送链路示意',
-      fontSize: 12,
-    })
-  )
+  // 标签（语言切换时只更新文本，不重建画布）
+  titleNode = new Text({
+    x: 22,
+    y: 14,
+    fill: 'rgba(65, 209, 165, 0.7)',
+    text: t('decor.title'),
+    fontSize: 12,
+  })
+  leafer.add(titleNode)
 
   // 流动的小圆点（消息粒子）
   for (let i = 0; i < DOTS_N; i++) {
@@ -86,22 +88,21 @@ function init() {
     dots.push({ node: dot, phase: Math.random() * Math.PI * 2 })
   }
 
-  // 终端标签
-  leafer.add(
-    new Text({
-      x: width - 320,
-      y: 14,
-      fill: 'rgba(157, 196, 255, 0.55)',
-      text: 'topic 通配  ·  限流  ·  重试  ·  去重  ·  死信',
-      fontSize: 12,
-    })
-  )
+  // 右侧标签（语言切换时只更新文本，不重建画布）
+  tagsNode = new Text({
+    x: width - 320,
+    y: 14,
+    fill: 'rgba(157, 196, 255, 0.55)',
+    text: t('decor.tags'),
+    fontSize: 12,
+  })
+  leafer.add(tagsNode)
 }
 
-function tick(t) {
+function tick(now) {
   rafId = requestAnimationFrame(tick)
   if (!leafer || !dots.length) return
-  const time = t * 0.001
+  const time = now * 0.001
   dots.forEach((d, i) => {
     const baseX = parseFloat(d.node.x)
     const baseY = 96
@@ -122,6 +123,12 @@ onMounted(() => {
   init()
   rafId = requestAnimationFrame(tick)
   window.addEventListener('resize', onResize)
+})
+
+// 切语言：canvas 里两段文字原地换掉，不重建画布
+watch(locale, () => {
+  if (titleNode) titleNode.text = t('decor.title')
+  if (tagsNode) tagsNode.text = t('decor.tags')
 })
 
 onBeforeUnmount(() => {

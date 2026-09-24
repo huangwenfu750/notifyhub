@@ -1,38 +1,38 @@
 <script setup>
 import { computed, ref } from 'vue'
 import CodeWindow from './CodeWindow.vue'
-import { sdkTabs } from '../data/content.js'
+import { t, content } from '../i18n/index.js'
 
-const active = ref(sdkTabs[0].id)
-const current = computed(() => sdkTabs.find((t) => t.id === active.value))
+const active = ref(content.value.sdk.tabs[0].id)
+const current = computed(
+  () => content.value.sdk.tabs.find((x) => x.id === active.value) || content.value.sdk.tabs[0]
+)
 </script>
 
 <template>
   <section id="sdk" class="section">
     <div class="container">
       <div class="section-head" data-section-head>
-        <span class="eyebrow">SDK</span>
-        <h2>五种语言，一套调用</h2>
-        <p>
-          语义完全一致：连上服务、按 topic 发布、按需订阅。下面每段代码都能直接跑，只改地址和 token。
-        </p>
+        <span class="eyebrow">{{ t('sdk.eyebrow') }}</span>
+        <h2>{{ t('sdk.title') }}</h2>
+        <p>{{ t('sdk.desc') }}</p>
       </div>
 
       <div class="tabs" data-stagger-list>
         <button
-          v-for="t in sdkTabs"
-          :key="t.id"
+          v-for="tab in content.sdk.tabs"
+          :key="tab.id"
           class="tab"
-          :class="{ on: active === t.id }"
-          @click="active = t.id"
+          :class="{ on: active === tab.id }"
+          @click="active = tab.id"
         >
-          {{ t.label }}
+          {{ tab.label }}
         </button>
       </div>
 
       <div class="panel" data-batch>
         <div class="install">
-          <span class="install-label">安装</span>
+          <span class="install-label">{{ t('sdk.installLabel') }}</span>
           <code class="mono">{{ current.install }}</code>
         </div>
         <CodeWindow :title="`${current.label} · publish`" :code="current.code" :lang="current.lang" />

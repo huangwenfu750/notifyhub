@@ -29,8 +29,15 @@ site/
 ├─ vite.config.js
 └─ src/
    ├─ App.vue
+   ├─ main.js
    ├─ styles.css                 # 全局变量、按钮、代码块、卡片
-   ├─ data/content.js            # 页面全部文案与代码示例（改内容基本只动这里）
+   ├─ i18n/
+   │  ├─ index.js                # locale ref / t() / setLocale() / localStorage 持久化
+   │  └─ messages/
+   │     ├─ zh.js                # 中文文案 + 内容数据（默认语言）
+   │     └─ en.js                # 英文文案 + 内容数据
+   ├─ data/icons.js              # 语言无关的图标路径
+   ├─ composables/useReveal.js   # GSAP 入场与滚动动画
    ├─ utils/highlight.js         # 轻量语法高亮，不引第三方库
    └─ components/
       ├─ SiteNav.vue / SiteFooter.vue
@@ -39,9 +46,19 @@ site/
       ├─ FeatureGrid.vue
       ├─ CodeTabs.vue            # 五种语言 SDK 切换
       ├─ QuickStart.vue
-      ├─ DeployCards.vue
+      ├─ DeployCards.vue         # 水平滚动揭示（GSAP pin）
       ├─ InstallTable.vue
+      ├─ DecorLeafer.vue         # leafer-ui 装饰带
+      ├─ HeroCanvas.vue          # Three.js 背景
       └─ CodeWindow.vue          # 带标题栏的代码窗口
 ```
 
-发新版时要同步 `src/data/content.js` 里的 `VERSION` 与安装坐标。
+## 多语言
+
+默认中文，右上角按钮切换中 / EN，选择写入 `localStorage`（键 `notifyhub-site-locale`），
+并同步 `<html lang>`。没有自动按浏览器语言切换——新访客一律中文。
+
+改文案只需动 `src/i18n/messages/{zh,en}.js`：两份结构必须一致，
+`t('a.b')` 按路径取值，取不到时回落到中文同名键。
+
+发新版时要同步两份语言包里的 `meta.version` 与各处安装坐标。

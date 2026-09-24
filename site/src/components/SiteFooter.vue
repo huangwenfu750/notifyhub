@@ -1,11 +1,12 @@
 <script setup>
-import { REPO_URL, RELEASES_URL, DOCS_URL, VERSION } from '../data/content.js'
+import { computed } from 'vue'
+import { t, content } from '../i18n/index.js'
 
-const links = [
-  { text: 'GitHub', href: REPO_URL },
-  { text: 'Releases', href: RELEASES_URL },
-  { text: '文档', href: DOCS_URL },
-]
+const links = computed(() => [
+  { text: t('footer.github'), href: content.value.meta.repo },
+  { text: t('footer.releases'), href: content.value.meta.releases },
+  { text: t('footer.docs'), href: content.value.meta.docs },
+])
 </script>
 
 <template>
@@ -13,14 +14,14 @@ const links = [
     <div class="container inner">
       <div class="brand">
         <span class="logo">NotifyHub</span>
-        <span class="ver mono">v{{ VERSION }}</span>
+        <span class="ver mono">v{{ content.meta.version }}</span>
       </div>
       <nav class="links">
         <a v-for="l in links" :key="l.text" :href="l.href" target="_blank" rel="noopener">
           {{ l.text }}
         </a>
       </nav>
-      <span class="license">MIT License</span>
+      <span class="license">{{ t('footer.license') }}</span>
     </div>
   </footer>
 </template>

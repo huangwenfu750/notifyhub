@@ -1,22 +1,10 @@
 <script setup>
 import { defineAsyncComponent } from 'vue'
 import CodeWindow from './CodeWindow.vue'
-import { VERSION, REPO_URL, platforms } from '../data/content.js'
+import { t, content } from '../i18n/index.js'
 
 // Three.js 体积大，单独拆 chunk，首屏文字先渲染，canvas 随后补上
 const HeroCanvas = defineAsyncComponent(() => import('./HeroCanvas.vue'))
-
-const term = `$ ./server/build/install/server/bin/server --config config.yaml
-[main] INFO io.notifyhub.Server - NotifyHub ${VERSION} 已启动，监听 0.0.0.0:9987
-
-$ client.publish("alert", "部署完成", "v1.2.0 上线")
-  -> topic "alert" 命中 3 个平台
-  -> ding-alert   ok   128ms
-  -> wecom-ops    ok   96ms
-  -> feishu-oncall queued (令牌桶等待 40ms)
-
-$ client.subscribe(["alert.*"], handler)
-  <- event alert.deploy  {"title":"部署完成"}`
 </script>
 
 <template>
@@ -28,34 +16,35 @@ $ client.subscribe(["alert.*"], handler)
     <div class="container hero-inner">
       <div class="copy" data-hero>
         <div class="badges" data-hero-stagger>
-          <span class="badge">v{{ VERSION }}</span>
-          <span class="badge">MIT</span>
-          <span class="badge">proto3 + gRPC</span>
+          <span class="badge">{{ t('hero.badgeVersion') }}</span>
+          <span class="badge">{{ t('hero.badgeLicense') }}</span>
+          <span class="badge">{{ t('hero.badgeProto') }}</span>
         </div>
 
-        <h1>多语言通知推送服务</h1>
+        <h1>{{ t('hero.title') }}</h1>
 
-        <p class="lead">
-          单进程部署，任意语言客户端通过 gRPC 接入；把通知推送到钉钉 / 企业微信 / 飞书 /
-          任意 Webhook，同时支持基于主题通配符的事件订阅。推送平台既能在 YAML
-          配置文件里声明，也能用代码在运行时配置。
-        </p>
+        <p class="lead">{{ t('hero.lead') }}</p>
 
         <div class="actions">
-          <a class="btn btn-primary" href="#start">快速开始</a>
-          <a class="btn btn-ghost" :href="REPO_URL" target="_blank" rel="noopener">
-            在 GitHub 查看
+          <a class="btn btn-primary" href="#start">{{ t('hero.ctaStart') }}</a>
+          <a class="btn btn-ghost" :href="content.meta.repo" target="_blank" rel="noopener">
+            {{ t('hero.ctaGithub') }}
           </a>
         </div>
 
         <div class="platforms" data-hero-stagger>
-          <span class="label">投递到</span>
-          <span v-for="p in platforms" :key="p" class="chip">{{ p }}</span>
+          <span class="label">{{ t('hero.platformsLabel') }}</span>
+          <span v-for="p in content.arch.platforms" :key="p" class="chip">{{ p }}</span>
         </div>
       </div>
 
       <div class="visual" data-hero-terminal>
-        <CodeWindow title="terminal — notifyhub" :code="term" lang="bash" typing />
+        <CodeWindow
+          :title="t('hero.terminalTitle')"
+          :code="content.hero.terminal"
+          lang="bash"
+          typing
+        />
       </div>
     </div>
   </section>

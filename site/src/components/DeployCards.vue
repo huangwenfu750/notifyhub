@@ -1,9 +1,9 @@
 <script setup>
-import { onMounted, onBeforeUnmount, ref } from 'vue'
+import { nextTick, onMounted, onBeforeUnmount, ref, watch } from 'vue'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import CodeWindow from './CodeWindow.vue'
-import { deployCards } from '../data/content.js'
+import { t, content, locale } from '../i18n/index.js'
 
 const stage = ref(null)
 const track = ref(null)
@@ -52,9 +52,22 @@ onMounted(() => {
   setup()
 })
 
-onBeforeUnmount(() => {
+function killTween() {
   tween?.scrollTrigger?.kill()
   tween?.kill()
+  tween = null
+}
+
+// 切语言后卡片文字长度会变，横向距离必须重算，直接重建整条 timeline
+watch(locale, async () => {
+  await nextTick()
+  killTween()
+  if (track.value) gsap.set(track.value, { x: 0 })
+  setup()
+})
+
+onBeforeUnmount(() => {
+  killTween()
 })
 </script>
 
@@ -64,18 +77,15 @@ onBeforeUnmount(() => {
       <div class="head">
         <div class="container">
           <div class="section-head" data-section-head>
-            <span class="eyebrow">部署</span>
-            <h2>三种形态，任选其一</h2>
-            <p>
-              都是同一个进程。差别只在于你把构建放在本地、容器还是 CI 里。
-              下拉查看全部三种方案 ——
-            </p>
+            <span class="eyebrow">{{ t('deploy.eyebrow') }}</span>
+            <h2>{{ t('deploy.title') }}</h2>
+            <p>{{ t('deploy.desc') }}</p>
           </div>
         </div>
       </div>
 
       <div ref="track" class="track" data-batch>
-        <article v-for="d in deployCards" :key="d.title" class="dep">
+        <article v-for="d in content.deploy.cards" :key="d.title" class="dep">
           <h3>{{ d.title }}</h3>
           <p class="desc">{{ d.desc }}</p>
           <CodeWindow :code="d.code" :lang="d.lang" />

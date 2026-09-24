@@ -1,20 +1,18 @@
 <script setup>
-import { features } from '../data/content.js'
+import { t, content } from '../i18n/index.js'
 </script>
 
 <template>
   <section id="features" class="section">
     <div class="container">
       <div class="section-head" data-section-head>
-        <span class="eyebrow">特性</span>
-        <h2>为「把告警发出去」这一件事做扎实</h2>
-        <p>
-          不引入消息队列、不依赖数据库、不需要注册中心。能力集中在投递链路本身：路由、限流、重试、去重与死信。
-        </p>
+        <span class="eyebrow">{{ t('features.eyebrow') }}</span>
+        <h2>{{ t('features.title') }}</h2>
+        <p>{{ t('features.desc') }}</p>
       </div>
 
       <div class="grid" data-batch>
-        <article v-for="f in features" :key="f.title" class="feat">
+        <article v-for="f in content.features.items" :key="f.title" class="feat">
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" v-html="f.icon"></svg>
           <h3>{{ f.title }}</h3>
           <p>{{ f.desc }}</p>

@@ -1,63 +1,53 @@
 <script setup>
-import { clients, platforms } from '../data/content.js'
-
-const rpcs = [
-  { name: 'Publish', desc: '推送到平台并广播事件' },
-  { name: 'Subscribe', desc: '服务端流式接收订阅事件' },
-  { name: 'Admin', desc: '运行时配置平台' },
-]
-
-const internals = ['队列', '重试', '限流', '去重', '死信']
+import { t, content } from '../i18n/index.js'
 </script>
 
 <template>
   <section id="architecture" class="section">
     <div class="container">
       <div class="section-head" data-section-head>
-        <span class="eyebrow">架构</span>
-        <h2>一个进程，把消息从任意客户端送到任意平台</h2>
-        <p>
-          客户端只用 gRPC 说一件事：往某个 topic 发一条通知。路由、限流、重试、去重和平台签名都在服务端完成。
-        </p>
+        <span class="eyebrow">{{ t('arch.eyebrow') }}</span>
+        <h2>{{ t('arch.title') }}</h2>
+        <p>{{ t('arch.desc') }}</p>
       </div>
 
       <div class="diagram">
         <div class="col" data-arch-side="left">
-          <div class="col-title">客户端 SDK</div>
+          <div class="col-title">{{ t('arch.clientTitle') }}</div>
           <div class="nodes">
-            <span v-for="c in clients" :key="c" class="node">{{ c }}</span>
+            <span v-for="c in content.arch.clients" :key="c" class="node">{{ c }}</span>
           </div>
         </div>
 
         <div class="arrow">
           <span class="line"></span>
-          <span class="tag mono">gRPC · x-api-token</span>
+          <span class="tag mono">{{ t('arch.tagGrpc') }}</span>
           <span class="line"></span>
         </div>
 
         <div class="col server" data-server-glow>
-          <div class="col-title">NotifyHub Server</div>
+          <div class="col-title">{{ t('arch.serverTitle') }}</div>
           <div class="rpcs">
-            <div v-for="r in rpcs" :key="r.name" class="rpc">
+            <div v-for="r in content.arch.rpcs" :key="r.name" class="rpc">
               <span class="rpc-name mono">{{ r.name }}</span>
               <span class="rpc-desc">{{ r.desc }}</span>
             </div>
           </div>
           <div class="internals">
-            <span v-for="i in internals" :key="i">{{ i }}</span>
+            <span v-for="i in content.arch.internals" :key="i">{{ i }}</span>
           </div>
         </div>
 
         <div class="arrow">
           <span class="line"></span>
-          <span class="tag mono">topic 通配</span>
+          <span class="tag mono">{{ t('arch.tagTopic') }}</span>
           <span class="line"></span>
         </div>
 
         <div class="col" data-arch-side="right">
-          <div class="col-title">推送平台</div>
+          <div class="col-title">{{ t('arch.platformTitle') }}</div>
           <div class="nodes">
-            <span v-for="p in platforms" :key="p" class="node accent">{{ p }}</span>
+            <span v-for="p in content.arch.platforms" :key="p" class="node accent">{{ p }}</span>
           </div>
         </div>
       </div>

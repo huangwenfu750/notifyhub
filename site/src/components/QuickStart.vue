@@ -1,19 +1,19 @@
 <script setup>
 import CodeWindow from './CodeWindow.vue'
-import { quickSteps } from '../data/content.js'
+import { t, content } from '../i18n/index.js'
 </script>
 
 <template>
   <section id="start" class="section alt">
     <div class="container">
       <div class="section-head" data-section-head>
-        <span class="eyebrow">快速开始</span>
-        <h2>三步跑通第一条通知</h2>
-        <p>从克隆仓库到钉钉群里收到消息，通常五分钟以内。</p>
+        <span class="eyebrow">{{ t('start.eyebrow') }}</span>
+        <h2>{{ t('start.title') }}</h2>
+        <p>{{ t('start.desc') }}</p>
       </div>
 
       <div class="steps" data-stagger-list>
-        <div v-for="s in quickSteps" :key="s.n" class="step">
+        <div v-for="s in content.start.steps" :key="s.n" class="step">
           <div class="text">
             <span class="num mono">{{ s.n }}</span>
             <h3>{{ s.title }}</h3>

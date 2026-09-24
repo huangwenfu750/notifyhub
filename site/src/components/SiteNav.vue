@@ -1,13 +1,17 @@
 <script setup>
-import { ref, onMounted, onUnmounted } from 'vue'
-import { REPO_URL } from '../data/content.js'
+import { ref, computed, onMounted, onUnmounted } from 'vue'
+import { t, content, locale, toggleLocale } from '../i18n/index.js'
 
-const links = [
-  { href: '#features', text: '特性' },
-  { href: '#sdk', text: 'SDK' },
-  { href: '#start', text: '快速开始' },
-  { href: '#deploy', text: '部署' },
-]
+const links = computed(() => [
+  { href: '#features', text: t('nav.features') },
+  { href: '#sdk', text: t('nav.sdk') },
+  { href: '#start', text: t('nav.start') },
+  { href: '#deploy', text: t('nav.deploy') },
+])
+
+// 按钮上显示的是「切过去的那门语言」
+const switchLabel = computed(() => (locale.value === 'zh' ? 'EN' : '中文'))
+const switchTitle = computed(() => t('lang.switchTo'))
 
 const scrolled = ref(false)
 
@@ -37,11 +41,20 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
         <a v-for="l in links" :key="l.href" :href="l.href">{{ l.text }}</a>
       </nav>
 
-      <a class="btn btn-ghost nav-cta" :href="REPO_URL" target="_blank" rel="noopener">
+      <button class="lang-switch" :title="switchTitle" :aria-label="switchTitle" @click="toggleLocale">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" />
+          <path d="M3 12h18" />
+          <path d="M12 3a15 15 0 0 1 0 18a15 15 0 0 1 0-18" />
+        </svg>
+        {{ switchLabel }}
+      </button>
+
+      <a class="btn btn-ghost nav-cta" :href="content.meta.repo" target="_blank" rel="noopener">
         <svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true">
           <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.07-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.4 7.4 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.15 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A7.99 7.99 0 0 0 16 8c0-4.42-3.58-8-8-8z" />
         </svg>
-        GitHub
+        {{ t('nav.github') }}
       </a>
     </div>
   </header>
@@ -101,11 +114,34 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
   font-size: 14px;
 }
 
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--muted);
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.lang-switch:hover {
+  color: var(--brand);
+  border-color: rgba(65, 209, 165, 0.45);
+  background: rgba(65, 209, 165, 0.08);
+}
+
 @media (max-width: 820px) {
   .links {
     display: none;
   }
-  .nav-cta {
+  .lang-switch {
     margin-left: auto;
   }
 }
