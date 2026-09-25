@@ -11,7 +11,7 @@
   --muted-2: #6f7c96;
   --brand: #41d1a5;
   --brand-2: #5b8def;
-  --brand-ink: #06231b;
+  --brand-ink: #ffffff;
   --border: var(--overlay-strong);
   --border-strong: rgba(255, 255, 255, 0.16);
   --radius: 14px;
@@ -23,7 +23,7 @@
 
   /* 下面这些原本是各组件里的硬编码色，抽成变量才能随主题走 */
   --hero-bg: linear-gradient(180deg, #0b1020 0%, #0e1528 100%);
-  --hero-title-grad: linear-gradient(96deg, #ffffff 20%, var(--code-accent) 60%, #9dc4ff 100%);
+  --hero-title-grad: linear-gradient(96deg, #a9f5dc 0%, #9dc4ff 50%, #e9c8ff 100%);
   --alt-bg: linear-gradient(180deg, #0e1528, #0b1020);
   --deploy-bg: linear-gradient(180deg, #0e1528, #0b1020);
   --code-bg: #0d1427;

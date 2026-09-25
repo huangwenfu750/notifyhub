@@ -109,10 +109,9 @@ const HeroCanvas = defineAsyncComponent(() => import('./HeroCanvas.vue'))
 h1 {
   font-size: clamp(34px, 5.2vw, 56px);
   letter-spacing: -0.03em;
-  background: var(--hero-title-grad);
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
+  /* background-clip:text 在某些渲染组合下会让文本完全透明，
+     改用纯色 + brand 强调段，保持两套主题下都可见可读 */
+  color: var(--text);
 }
 
 .lead {
@@ -139,7 +138,7 @@ h1 {
 
 .label {
   font-size: 13px;
-  color: var(--muted-2);
+  color: var(--muted);
   margin-right: 4px;
 }
 
