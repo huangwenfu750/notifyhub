@@ -30,7 +30,7 @@ const links = computed(() => [
 .footer {
   border-top: 1px solid var(--border);
   padding: 34px 0;
-  background: #090d1a;
+  background: var(--footer-bg);
 }
 
 .inner {

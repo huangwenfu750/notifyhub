@@ -86,7 +86,7 @@ th {
   color: var(--muted-2);
   padding: 12px 16px;
   border-bottom: 1px solid var(--border);
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--overlay);
   white-space: nowrap;
 }
 
@@ -127,7 +127,7 @@ td:first-child {
   padding: 12px 16px;
   border-left: 3px solid var(--brand);
   border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
-  background: rgba(65, 209, 165, 0.07);
+  background: var(--brand-soft);
   font-size: 14.5px;
   color: var(--text);
 }

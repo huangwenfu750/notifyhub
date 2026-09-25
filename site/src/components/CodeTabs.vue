@@ -49,7 +49,7 @@ const current = computed(
   padding: 6px;
   border-radius: 12px;
   border: 1px solid var(--border);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--overlay);
   width: fit-content;
   max-width: 100%;
 }
@@ -97,11 +97,11 @@ const current = computed(
 
 .install code {
   font-size: 13.5px;
-  color: #a9f5dc;
+  color: var(--code-accent);
   padding: 6px 12px;
   border-radius: 8px;
-  background: rgba(65, 209, 165, 0.08);
-  border: 1px solid rgba(65, 209, 165, 0.22);
+  background: var(--brand-soft);
+  border: 1px solid var(--brand-line);
   overflow-x: auto;
   max-width: 100%;
 }

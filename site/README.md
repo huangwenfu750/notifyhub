@@ -79,6 +79,21 @@ site/
 文档数据（中英各 ~17KB）由 DocsView 动态 import，不进主包。
 侧边栏章节跳转走 JS 滚动而不是锚点 —— hash 已被路由占用。
 
+## 主题
+
+右上角第二个按钮循环切换：**跟随系统 → 日间 → 夜间 → 跟随系统**（默认跟随系统）。
+选择写入 `localStorage`（键 `notifyhub-site-theme`），并同步 `<meta name="theme-color">`。
+
+实现在 `src/theme.js`：`mode`（三档）、`resolved`（实际生效的 light/dark）、`cycleMode()`。
+两套 CSS 变量写在 `src/styles.css` 的 `:root` 与 `:root[data-theme='light']`。
+
+`index.html` 与 `404.html` 顶部各有一段内联脚本，在首屏绘制前写好 `data-theme`——
+没有它，深色用户会看到一瞬间的白屏。
+
+**加新组件时注意**：颜色一律走变量，不要写死。canvas 不吃 CSS 变量，
+所以 `HeroCanvas.vue`（Three.js 材质）和 `DecorLeafer.vue`（leafer 图形）
+各有一份 `COLORS` 表，靠 `watch(resolved)` 切换。
+
 ## 多语言
 
 默认中文，右上角按钮切换中 / EN，选择写入 `localStorage`（键 `notifyhub-site-locale`），

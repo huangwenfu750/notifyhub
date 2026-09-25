@@ -1,4 +1,7 @@
-:root {
+/* 暗色是默认值；亮色在 [data-theme='light'] 里整体覆盖。
+   data-theme 由 index.html 的内联脚本在首屏绘制前写好，避免闪白/闪黑。 */
+:root,
+:root[data-theme='dark'] {
   --bg: #0b1020;
   --bg-soft: #101830;
   --panel: #141d36;
@@ -9,7 +12,7 @@
   --brand: #41d1a5;
   --brand-2: #5b8def;
   --brand-ink: #06231b;
-  --border: rgba(255, 255, 255, 0.08);
+  --border: var(--overlay-strong);
   --border-strong: rgba(255, 255, 255, 0.16);
   --radius: 14px;
   --radius-sm: 10px;
@@ -17,12 +20,84 @@
     "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
   --font-mono: "JetBrains Mono", "SFMono-Regular", ui-monospace, Menlo, Consolas,
     "Liberation Mono", monospace;
+
+  /* 下面这些原本是各组件里的硬编码色，抽成变量才能随主题走 */
+  --hero-bg: linear-gradient(180deg, #0b1020 0%, #0e1528 100%);
+  --hero-title-grad: linear-gradient(96deg, #ffffff 20%, var(--code-accent) 60%, #9dc4ff 100%);
+  --alt-bg: linear-gradient(180deg, #0e1528, #0b1020);
+  --deploy-bg: linear-gradient(180deg, #0e1528, #0b1020);
+  --code-bg: #0d1427;
+  --code-text: #d7e0f0;
+  --dot: #2c3a5c;
+  --nav-bg: rgba(11, 16, 32, 0.82);
+  --footer-bg: #090d1a;
+  --rpc-bg: rgba(8, 13, 26, 0.55);
+  --card-shadow: 0 18px 46px rgba(0, 0, 0, 0.45);
+  --server-bg: rgba(91, 141, 239, 0.07);
+  --decor-bg: linear-gradient(180deg, transparent, rgba(91, 141, 239, 0.04), transparent);
+  --glow-1: rgba(65, 209, 165, 0.16);
+  --glow-2: rgba(91, 141, 239, 0.18);
+  --grid-line: rgba(255, 255, 255, 0.035);
+  --rpc-name: #9dc4ff;
+  --code-accent: var(--code-accent);
+  --overlay: var(--overlay);
+  --overlay-hover: rgba(255, 255, 255, 0.06);
+  --overlay-strong: rgba(255, 255, 255, 0.1);
+  --brand-soft: var(--brand-soft);
+  --brand-line: var(--brand-line);
+
   --tok-key: #c792ea;
   --tok-str: #7ee787;
   --tok-com: #6d7d96;
   --tok-num: #ffab70;
   --tok-fn: #79c0ff;
   --tok-type: #ffd580;
+}
+
+:root[data-theme='light'] {
+  --bg: #ffffff;
+  --bg-soft: #f6f8fc;
+  --panel: #ffffff;
+  --panel-2: #f0f4fa;
+  --text: #131c2e;
+  --muted: #56637a;
+  --muted-2: #7c8798;
+  --brand: #0f9b76;
+  --brand-2: #2f6fd0;
+  --brand-ink: #ffffff;
+  --border: rgba(16, 24, 40, 0.12);
+  --border-strong: rgba(16, 24, 40, 0.2);
+
+  --hero-bg: linear-gradient(180deg, #f8fbfe 0%, #eef3fb 100%);
+  --hero-title-grad: linear-gradient(96deg, #0f172a 20%, #0f9b76 60%, #2f6fd0 100%);
+  --alt-bg: linear-gradient(180deg, #f2f6fc, #ffffff);
+  --deploy-bg: linear-gradient(180deg, #f2f6fc, #ffffff);
+  --code-bg: #f5f7fb;
+  --code-text: #22304a;
+  --dot: #d5dce8;
+  --nav-bg: rgba(255, 255, 255, 0.85);
+  --footer-bg: #f4f7fc;
+  --rpc-bg: rgba(255, 255, 255, 0.72);
+  --card-shadow: 0 14px 34px rgba(16, 24, 40, 0.1);
+  --server-bg: rgba(47, 111, 208, 0.06);
+  --decor-bg: linear-gradient(180deg, transparent, rgba(47, 111, 208, 0.05), transparent);
+  --glow-1: rgba(15, 155, 118, 0.14);
+  --glow-2: rgba(47, 111, 208, 0.14);
+  --grid-line: rgba(16, 24, 40, 0.05);
+  --rpc-name: #1d4ed8;
+  --code-accent: #0f7a5c;
+  --overlay: rgba(16, 24, 40, 0.035);
+  --overlay-hover: rgba(16, 24, 40, 0.06);
+  --overlay-strong: rgba(16, 24, 40, 0.1);
+  --brand-soft: rgba(15, 155, 118, 0.09);
+  --brand-line: rgba(15, 155, 118, 0.35);
+
+  --tok-key: #7c3aed;
+  --tok-str: #157f3d;
+  --tok-com: #8a94a6;
+  --tok-num: #b45309;
+  --tok-fn: #1d4ed8;
+  --tok-type: #a16207;
 }
 
 * {
@@ -137,11 +212,11 @@ pre,
 .btn-ghost {
   border-color: var(--border-strong);
   color: var(--text);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--overlay);
 }
 
 .btn-ghost:hover {
-  background: rgba(255, 255, 255, 0.08);
+  background: var(--overlay-strong);
   border-color: var(--brand);
 }
 
@@ -158,10 +233,10 @@ pre.code {
   overflow-x: auto;
   font-size: 13.5px;
   line-height: 1.75;
-  background: #0d1427;
+  background: var(--code-bg);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
-  color: #d7e0f0;
+  color: var(--code-text);
   tab-size: 2;
 }
 
@@ -187,12 +262,7 @@ pre.code {
 
 .divider {
   height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(255, 255, 255, 0.12),
-    transparent
-  );
+  background: linear-gradient(90deg, transparent, var(--border-strong), transparent);
 }
 
 @media (max-width: 720px) {

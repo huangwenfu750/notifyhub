@@ -24,6 +24,14 @@ export default {
     switchTo: 'Switch to 中文',
   },
 
+  theme: {
+    label: 'Theme',
+    system: 'System',
+    light: 'Light',
+    dark: 'Dark',
+    hint: 'click to switch',
+  },
+
   hero: {
     badgeVersion: 'v0.1.1',
     badgeLicense: 'MIT',

@@ -89,7 +89,7 @@ th {
   color: var(--muted-2);
   padding: 14px 20px;
   border-bottom: 1px solid var(--border);
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--overlay);
 }
 
 td {
@@ -122,7 +122,7 @@ tr:last-child td {
 
 .cmd code {
   font-size: 13px;
-  color: #a9f5dc;
+  color: var(--code-accent);
   overflow-x: auto;
   white-space: nowrap;
 }
@@ -136,7 +136,7 @@ tr:last-child td {
   height: 30px;
   border-radius: 8px;
   border: 1px solid var(--border);
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--overlay);
   color: var(--muted);
   cursor: pointer;
   transition: color 0.15s ease, border-color 0.15s ease;
@@ -144,7 +144,7 @@ tr:last-child td {
 
 .copy:hover {
   color: var(--brand);
-  border-color: rgba(65, 209, 165, 0.4);
+  border-color: var(--brand-line);
 }
 
 .foot {

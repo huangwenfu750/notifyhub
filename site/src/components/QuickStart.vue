@@ -28,7 +28,7 @@ import { t, content } from '../i18n/index.js'
 
 <style scoped>
 .alt {
-  background: linear-gradient(180deg, #0e1528, #0b1020);
+  background: var(--alt-bg);
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
 }

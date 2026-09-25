@@ -56,15 +56,15 @@ const HeroCanvas = defineAsyncComponent(() => import('./HeroCanvas.vue'))
   overflow: hidden;
   padding: 76px 0 96px;
   border-bottom: 1px solid var(--border);
-  background: linear-gradient(180deg, #0b1020 0%, #0e1528 100%);
+  background: var(--hero-bg);
   scroll-margin-top: -76px;
 }
 
 .glow {
   position: absolute;
   inset: 0;
-  background: radial-gradient(760px 380px at 78% -6%, rgba(65, 209, 165, 0.16), transparent 70%),
-    radial-gradient(680px 340px at 8% -2%, rgba(91, 141, 239, 0.18), transparent 70%);
+  background: radial-gradient(760px 380px at 78% -6%, var(--glow-1), transparent 70%),
+    radial-gradient(680px 340px at 8% -2%, var(--glow-2), transparent 70%);
   pointer-events: none;
   z-index: 1;
 }
@@ -72,8 +72,8 @@ const HeroCanvas = defineAsyncComponent(() => import('./HeroCanvas.vue'))
 .grid-bg {
   position: absolute;
   inset: 0;
-  background-image: linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-image: linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
   background-size: 46px 46px;
   mask-image: radial-gradient(900px 460px at 50% 0%, #000 40%, transparent 100%);
   pointer-events: none;
@@ -102,14 +102,14 @@ const HeroCanvas = defineAsyncComponent(() => import('./HeroCanvas.vue'))
   padding: 4px 11px;
   border-radius: 999px;
   color: var(--brand);
-  border: 1px solid rgba(65, 209, 165, 0.35);
-  background: rgba(65, 209, 165, 0.08);
+  border: 1px solid var(--brand-line);
+  background: var(--brand-soft);
 }
 
 h1 {
   font-size: clamp(34px, 5.2vw, 56px);
   letter-spacing: -0.03em;
-  background: linear-gradient(96deg, #ffffff 20%, #a9f5dc 60%, #9dc4ff 100%);
+  background: var(--hero-title-grad);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
@@ -149,7 +149,7 @@ h1 {
   border-radius: 8px;
   color: var(--muted);
   border: 1px solid var(--border);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--overlay);
   transition: color 0.18s ease, border-color 0.18s ease, background 0.18s ease;
   animation: chipFloat 4.4s ease-in-out infinite;
 }
@@ -166,8 +166,8 @@ h1 {
 
 .chip:hover {
   color: var(--brand);
-  border-color: rgba(65, 209, 165, 0.4);
-  background: rgba(65, 209, 165, 0.08);
+  border-color: var(--brand-line);
+  background: var(--brand-soft);
 }
 
 @keyframes chipFloat {

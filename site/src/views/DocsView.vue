@@ -155,13 +155,13 @@ watch(slug, () => window.scrollTo({ top: 0, behavior: 'auto' }))
 
 .side-top:hover,
 .side-doc:hover {
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--overlay-hover);
 }
 
 .side-top.on,
 .side-doc.on {
   color: var(--brand);
-  background: rgba(65, 209, 165, 0.09);
+  background: var(--brand-soft);
 }
 
 .side-sections {
@@ -182,7 +182,7 @@ watch(slug, () => window.scrollTo({ top: 0, behavior: 'auto' }))
 
 .side-sections li a:hover {
   color: var(--text);
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--overlay);
 }
 
 .content {
@@ -234,7 +234,7 @@ h1 {
 }
 
 .doc-card:hover {
-  border-color: rgba(65, 209, 165, 0.4);
+  border-color: var(--brand-line);
   transform: translateY(-2px);
 }
 
@@ -278,12 +278,12 @@ h1 {
   border-radius: 8px;
   color: var(--muted);
   border: 1px solid var(--border);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--overlay);
 }
 
 .external a:hover {
   color: var(--brand);
-  border-color: rgba(65, 209, 165, 0.4);
+  border-color: var(--brand-line);
 }
 
 .loading {

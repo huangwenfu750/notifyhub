@@ -24,6 +24,14 @@ export default {
     switchTo: '切换到 English',
   },
 
+  theme: {
+    label: '主题',
+    system: '跟随系统',
+    light: '日间模式',
+    dark: '夜间模式',
+    hint: '点击切换',
+  },
+
   hero: {
     badgeVersion: 'v0.1.1',
     badgeLicense: 'MIT',
@@ -270,7 +278,7 @@ docker compose up --build -d
   },
 
   decor: {
-    title: '// leafer.js · 推送链路示意',
+    title: '推送链路示意',
     tags: 'topic 通配  ·  限流  ·  重试  ·  去重  ·  死信',
   },
 }

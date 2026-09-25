@@ -92,20 +92,20 @@ import { t, content } from '../i18n/index.js'
   font-size: 13.5px;
   color: var(--muted);
   border: 1px solid var(--border);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--overlay);
 }
 
 .node.accent {
   color: var(--brand);
-  border-color: rgba(65, 209, 165, 0.28);
-  background: rgba(65, 209, 165, 0.07);
+  border-color: var(--brand-line);
+  background: var(--brand-soft);
 }
 
 .server {
   padding: 14px;
   border-radius: 12px;
-  border: 1px solid rgba(91, 141, 239, 0.3);
-  background: rgba(91, 141, 239, 0.07);
+  border: 1px solid var(--brand-2);
+  background: var(--server-bg);
 }
 
 .rpcs {
@@ -119,13 +119,13 @@ import { t, content } from '../i18n/index.js'
   flex-direction: column;
   padding: 9px 12px;
   border-radius: 9px;
-  background: rgba(8, 13, 26, 0.55);
+  background: var(--rpc-bg);
   border: 1px solid var(--border);
 }
 
 .rpc-name {
   font-size: 13px;
-  color: #9dc4ff;
+  color: var(--rpc-name);
 }
 
 .rpc-desc {

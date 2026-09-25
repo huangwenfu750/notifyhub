@@ -41,7 +41,7 @@ import { t, content } from '../i18n/index.js'
 }
 
 .feat:hover {
-  border-color: rgba(65, 209, 165, 0.38);
+  border-color: var(--brand-line);
   transform: translateY(-2px);
 }
 
@@ -76,7 +76,7 @@ p {
   padding: 3px 9px;
   border-radius: 6px;
   color: var(--muted-2);
-  background: rgba(255, 255, 255, 0.04);
+  background: var(--overlay);
   border: 1px solid var(--border);
 }
 

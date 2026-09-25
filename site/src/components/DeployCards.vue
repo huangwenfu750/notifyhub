@@ -99,7 +99,7 @@ onBeforeUnmount(() => {
 .deploy {
   position: relative;
   padding: 0;
-  background: linear-gradient(180deg, #0e1528, #0b1020);
+  background: var(--deploy-bg);
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
   scroll-margin-top: -24px;

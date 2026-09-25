@@ -1,8 +1,21 @@
 <script setup>
-import { ref, onMounted, onBeforeUnmount } from 'vue'
+import { ref, watch, onMounted, onBeforeUnmount } from 'vue'
 import * as THREE from 'three'
+import { resolved } from '../theme.js'
 
 const canvas = ref(null)
+
+// WebGL 材质不吃 CSS 变量，颜色按主题给两份（亮色下要压深一档才有对比度）
+const COLORS = {
+  dark: { knot: 0x41d1a5, particles: 0x9dc4ff },
+  light: { knot: 0x0f9b76, particles: 0x2f6fd0 },
+}
+
+function applyColors() {
+  const c = COLORS[resolved.value] || COLORS.dark
+  if (knot) knot.material.color.setHex(c.knot)
+  if (particles) particles.material.color.setHex(c.particles)
+}
 
 let renderer, scene, camera, knot, particles, rafId
 const mouse = { x: 0, y: 0, tx: 0, ty: 0 }
@@ -33,7 +46,7 @@ function init() {
   // 中心线框二十面体
   const knotGeo = new THREE.IcosahedronGeometry(1.7, 1)
   const knotMat = new THREE.LineBasicMaterial({
-    color: 0x41d1a5,
+    color: COLORS[resolved.value]?.knot ?? COLORS.dark.knot,
     transparent: true,
     opacity: 0.55,
   })
@@ -51,7 +64,7 @@ function init() {
   const pGeo = new THREE.BufferGeometry()
   pGeo.setAttribute('position', new THREE.BufferAttribute(positions, 3))
   const pMat = new THREE.PointsMaterial({
-    color: 0x9dc4ff,
+    color: COLORS[resolved.value]?.particles ?? COLORS.dark.particles,
     size: 0.035,
     sizeAttenuation: true,
     transparent: true,
@@ -106,6 +119,8 @@ onMounted(() => {
   window.addEventListener('resize', onResize)
   window.addEventListener('mousemove', onMove, { passive: true })
 })
+
+watch(resolved, applyColors)
 
 onBeforeUnmount(() => {
   cancelAnimationFrame(rafId)
