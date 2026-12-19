@@ -276,7 +276,7 @@ docker compose up --build -d
       { lang: 'Spring Boot', cmd: 'implementation("io.github.huangwenfu750:notifyhub-spring-boot-starter:0.1.1")', note: 'Maven Central' },
       { lang: 'TypeScript / JS', cmd: 'npm i notifyhub-client', note: 'npm' },
       { lang: 'Python', cmd: 'pip install notifyhub-client', note: 'PyPI' },
-      { lang: 'C# / .NET', cmd: 'dotnet add package NotifyHub.Client', note: 'NuGet (pending release)' },
+      { lang: 'C# / .NET', cmd: 'dotnet add package NotifyHub.Client', note: 'NuGet' },
     ],
   },
 

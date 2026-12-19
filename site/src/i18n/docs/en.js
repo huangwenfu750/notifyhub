@@ -173,7 +173,7 @@ export default {
               ['Spring Boot', 'implementation("io.github.huangwenfu750:notifyhub-spring-boot-starter:0.1.1")', 'Maven Central'],
               ['TypeScript / JS', 'npm i notifyhub-client', 'npm'],
               ['Python', 'pip install notifyhub-client', 'PyPI'],
-              ['C#', 'dotnet add package NotifyHub.Client', 'NuGet (pending release)'],
+              ['C#', 'dotnet add package NotifyHub.Client', 'NuGet'],
             ],
           },
         ],

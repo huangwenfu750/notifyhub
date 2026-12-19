@@ -141,7 +141,7 @@ client.upsert_platform(
 | Spring Boot | `implementation("io.github.huangwenfu750:notifyhub-spring-boot-starter:0.1.1")` | ✅ 已在 Maven Central（0.1.1 起） |
 | TypeScript / JS | `npm i notifyhub-client` | ✅ 已发布（npm 0.1.1） |
 | Python | `pip install notifyhub-client` | ✅ 已发布（PyPI 0.1.1） |
-| C# / .NET | `dotnet add package NotifyHub.Client` | 🧪 已实现，待发版（需配置 `NUGET_API_KEY`） |
+| C# / .NET | `dotnet add package NotifyHub.Client` | ✅ 已发布（NuGet 0.1.1） |
 
 > 若 `pip install` 报 `No matching distribution found`，而 PyPI 上确实已有该版本，基本是国内镜像还没同步
 > （实测 `mirrors.aliyun.com` 对新包会滞后）。指定官方源即可绕开：

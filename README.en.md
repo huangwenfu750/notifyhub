@@ -142,7 +142,7 @@ The step-by-step guide lives in [docs/usage.en.md](docs/usage.en.md) (Spring Boo
 | Spring Boot | `implementation("io.github.huangwenfu750:notifyhub-spring-boot-starter:0.1.1")` | ✅ on Maven Central (since 0.1.1) |
 | TypeScript / JS | `npm i notifyhub-client` | ✅ published (npm 0.1.1) |
 | Python | `pip install notifyhub-client` | ✅ published (PyPI 0.1.1) |
-| C# / .NET | `dotnet add package NotifyHub.Client` | 🧪 implemented, awaiting release (needs `NUGET_API_KEY`) |
+| C# / .NET | `dotnet add package NotifyHub.Client` | ✅ published (NuGet 0.1.1) |
 
 > If `pip install` reports `No matching distribution found` while the version does exist on PyPI,
 > your mirror has not synced yet (`mirrors.aliyun.com` is measurably behind for new packages).
