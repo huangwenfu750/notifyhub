@@ -1,0 +1,44 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>12</LangVersion>
+
+    <AssemblyName>NotifyHub.Client</AssemblyName>
+    <RootNamespace>NotifyHub.Sdk</RootNamespace>
+
+    <PackageId>NotifyHub.Client</PackageId>
+    <Version>0.1.1</Version>
+    <Authors>NotifyHub Authors</Authors>
+    <Description>NotifyHub 多语言通知推送服务 - .NET / C# 客户端</Description>
+    <PackageTags>notifyhub;notification;grpc;dingtalk;wecom;feishu;webhook</PackageTags>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageProjectUrl>https://github.com/huangwenfu750/notifyhub</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/huangwenfu750/notifyhub</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Google.Protobuf" Version="3.28.3" />
+    <PackageReference Include="Grpc.Net.Client" Version="2.66.0" />
+    <PackageReference Include="Grpc.Tools" Version="2.66.0" PrivateAssets="All" />
+  </ItemGroup>
+
+  <!-- grpc stub 由 Grpc.Tools 在构建时从本地 proto 副本生成，无需把生成物入库 -->
+  <ItemGroup>
+    <Protobuf Include="proto/notify/v1/notify.proto" GrpcServices="Client" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="LICENSE" Pack="true" PackagePath="\" />
+    <None Include="README.md" Pack="true" PackagePath="\" />
+    <None Include="README.en.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+</Project>

@@ -32,6 +32,7 @@ TARGETS: list[tuple[str, str, str]] = [
     ("scripts/package-linux.py", r'^VERSION = "[^"]+"', 'VERSION = "{v}"'),
     ("sdks/python/pyproject.toml", r'^version = "[^"]+"', 'version = "{v}"'),
     ("sdks/python/src/notifyhub/__init__.py", r'^__version__ = "[^"]+"', '__version__ = "{v}"'),
+    ("sdks/csharp/NotifyHub.Client.csproj", r"<Version>[^<]+</Version>", "<Version>{v}</Version>"),
     (
         "server/src/main/java/io/notifyhub/Server.java",
         r'String VERSION = "[^"]+"',

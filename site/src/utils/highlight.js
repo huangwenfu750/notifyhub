@@ -20,6 +20,11 @@ const KEYWORDS = {
     'range', 'defer', 'go', 'chan', 'map', 'return', 'if', 'else', 'for', 'nil',
     'true', 'false', 'err', 'ctx',
   ],
+  csharp: [
+    'using', 'var', 'new', 'class', 'public', 'private', 'static', 'void', 'return',
+    'if', 'else', 'for', 'foreach', 'in', 'await', 'async', 'break', 'true', 'false',
+    'null', 'string', 'int', 'bool', 'this', 'namespace',
+  ],
   bash: ['cd', 'cp', 'sudo', 'if', 'then', 'fi', 'export'],
   yaml: ['true', 'false', 'null'],
 }

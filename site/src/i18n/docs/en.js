@@ -162,8 +162,8 @@ export default {
         id: 'sdk',
         title: '4. SDKs per language',
         blocks: [
-          { type: 'p', text: 'Official SDKs cover Java, Python, TypeScript/JS and Go, plus a Spring Boot starter. Every SDK is a thin wrapper: the token goes into the x-api-token gRPC metadata, and underneath are just the six methods from the proto.' },
-          { type: 'note', text: 'The homepage SDK section has runnable snippets for all five options; the full per-language walkthrough (subscribe, Admin, error handling) lives in docs/usage.en.md section 5 in the repo.' },
+          { type: 'p', text: 'Official SDKs cover Java, Python, TypeScript/JS, Go and C#, plus a Spring Boot starter. Every SDK is a thin wrapper: the token goes into the x-api-token gRPC metadata, and underneath are just the six methods from the proto.' },
+          { type: 'note', text: 'The homepage SDK section has runnable snippets for all six options; the full per-language walkthrough (subscribe, Admin, error handling) lives in docs/usage.en.md section 5 in the repo.' },
           {
             type: 'table',
             head: ['Language', 'Install', 'Source'],
@@ -173,6 +173,7 @@ export default {
               ['Spring Boot', 'implementation("io.github.huangwenfu750:notifyhub-spring-boot-starter:0.1.1")', 'Maven Central'],
               ['TypeScript / JS', 'npm i notifyhub-client', 'npm'],
               ['Python', 'pip install notifyhub-client', 'PyPI'],
+              ['C#', 'dotnet add package NotifyHub.Client', 'NuGet (pending release)'],
             ],
           },
         ],

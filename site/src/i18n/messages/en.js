@@ -68,7 +68,7 @@ $ client.subscribe(["alert.*"], handler)
       { name: 'Admin', desc: 'configure platforms at runtime' },
     ],
     internals: ['queue', 'retry', 'rate limit', 'dedup', 'dead letter'],
-    clients: ['Java', 'Go', 'Python', 'JS / TS', 'Spring Boot'],
+    clients: ['Java', 'Go', 'Python', 'JS / TS', 'C#', 'Spring Boot'],
     platforms: ['DingTalk bot', 'WeCom bot', 'Feishu bot', 'Generic webhook'],
     tagGrpc: 'gRPC · x-api-token',
     tagTopic: 'topic wildcard',
@@ -82,8 +82,8 @@ $ client.subscribe(["alert.*"], handler)
       {
         icon: ICONS.globe,
         title: 'Multi-language SDKs',
-        desc: 'proto3 over gRPC, with official SDKs for Java, Python, TypeScript/JS and Go; any language that speaks gRPC can talk to it directly.',
-        tags: ['Java', 'Python', 'TypeScript', 'Go'],
+        desc: 'proto3 over gRPC, with official SDKs for Java, Python, TypeScript/JS, Go and C#; any language that speaks gRPC can talk to it directly.',
+        tags: ['Java', 'Python', 'TypeScript', 'Go', 'C#'],
       },
       {
         icon: ICONS.bolt,
@@ -120,7 +120,7 @@ $ client.subscribe(["alert.*"], handler)
 
   sdk: {
     eyebrow: 'SDK',
-    title: 'Five languages, one calling convention',
+    title: 'Six languages, one calling convention',
     desc: 'Identical semantics everywhere: connect, publish to a topic, subscribe when needed. Every snippet below runs as-is — just change host and token.',
     installLabel: 'Install',
     tabs: [
@@ -164,6 +164,15 @@ await client.publish("alert", "Deploy finished", "v1.2.0 released");`,
         code: `// Go (sdks/go)
 client, _ := notifyhub.New("localhost:9987", notifyhub.WithToken("ntf_xxx"))
 client.Publish(ctx, "alert", "Deploy finished", "v1.2.0 released")`,
+      },
+      {
+        id: 'csharp',
+        label: 'C#',
+        lang: 'csharp',
+        install: 'dotnet add package NotifyHub.Client',
+        code: `// C# (sdks/csharp)
+using var client = new NotifyClient("localhost:9987", token: "ntf_xxx");
+await client.PublishAsync("alert", "Deploy finished", "v1.2.0 released");`,
       },
       {
         id: 'spring',
@@ -267,6 +276,7 @@ docker compose up --build -d
       { lang: 'Spring Boot', cmd: 'implementation("io.github.huangwenfu750:notifyhub-spring-boot-starter:0.1.1")', note: 'Maven Central' },
       { lang: 'TypeScript / JS', cmd: 'npm i notifyhub-client', note: 'npm' },
       { lang: 'Python', cmd: 'pip install notifyhub-client', note: 'PyPI' },
+      { lang: 'C# / .NET', cmd: 'dotnet add package NotifyHub.Client', note: 'NuGet (pending release)' },
     ],
   },
 

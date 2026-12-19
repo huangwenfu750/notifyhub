@@ -54,6 +54,33 @@ jobs:
           echo "::error::npm publish 失败。若日志里有 403 'You may not perform that action'，说明 NPM_TOKEN 没有发布权限：换成 npmjs.com 的 Classic / Automation token，或给 granular token 勾上 Read and write（且不要限定到别的包）"
           exit 1
 
+  nuget:
+    name: NuGet (nuget.org)
+    if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - name: 构建并打包
+        run: |
+          cd sdks/csharp
+          dotnet build -c Release
+          dotnet pack -c Release --no-build -o ../../build/nuget
+      - name: 发布
+        env:
+          NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
+        run: |
+          if [ -z "$NUGET_API_KEY" ]; then
+            echo "::warning::未配置 NUGET_API_KEY，跳过 NuGet 发布"
+            exit 0
+          fi
+          # NuGet 不允许覆盖已发布版本，重跑同一个版本会 409；--skip-duplicate 按成功处理
+          dotnet nuget push build/nuget/NotifyHub.Client.*.nupkg \
+            --api-key "$NUGET_API_KEY" --source https://api.nuget.org/v3/index.json \
+            --skip-duplicate
+
   pypi:
     name: PyPI
     if: ${{ github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success' }}

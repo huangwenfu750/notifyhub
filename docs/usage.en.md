@@ -4,7 +4,7 @@
 
 > For first-time users: from "start the server" to "publish, receive and dynamically configure
 > platforms in four languages", plus a troubleshooting cheat sheet.
-> Spring Boot users can jump straight to [section 5.5](#55-spring-boot-auto-configuration).
+> Spring Boot users can jump straight to [section 5.6](#56-spring-boot-auto-configuration).
 > Companion docs: [`config.en.md`](config.en.md) (config reference), [`protocol.en.md`](protocol.en.md)
 > (gRPC contract and delivery semantics), [`../README.en.md`](../README.en.md) (overview).
 
@@ -245,7 +245,7 @@ client.subscribe(["deadletter"], lambda e: print("delivery failed:", e.params))
 
 ---
 
-## 5. SDKs in Four Languages
+## 5. SDKs in Five Languages
 
 > Conventions below: server at `localhost:9987`, token `ntf_xxx`.
 > All SDKs are **thin wrappers**: the token is injected via the gRPC metadata entry `x-api-token`,
@@ -441,7 +441,57 @@ client.UpsertPlatform(ctx, &v1.PlatformConfig{
 > Plugins are installed via `go install`; if `proxy.golang.org` is unreachable, the script
 > automatically falls back to `goproxy.cn`.
 
-### 5.5 Spring Boot (Auto-Configuration)
+### 5.5 C# / .NET
+
+```bash
+dotnet add package NotifyHub.Client
+```
+
+The NuGet package ships a compiled assembly (stubs are generated at SDK build time by
+`Grpc.Tools`), so there is no code-generation step. Requires .NET 8.0 or later.
+
+```csharp
+using NotifyHub.Sdk;
+using V1 = Notify.V1;   // gRPC-generated message types
+
+using var client = new NotifyClient("localhost:9987", token: "ntf_xxx");
+
+// Health check (no auth required)
+var pong = await client.PingAsync();
+Console.WriteLine(pong.Version);
+
+// Publish
+var ack = await client.PublishAsync("alert", "Deploy finished", "v1.2.0 released",
+    new PublishOptions { DedupKey = "deploy-v1.2.0" });
+Console.WriteLine(ack.Accepted);
+
+// Batch publish (duplex stream; one bad request does not abort the stream)
+var acks = await client.PublishBatchAsync(new[]
+{
+    new V1.PublishRequest { Topic = "alert.db", Title = "t1" },
+    new V1.PublishRequest { Title = "invalid request without topic" },  // -> Accepted=false, Error=...
+});
+
+// Subscribe (wildcards); exit the loop or cancel the token to stop
+using var cts = new CancellationTokenSource();
+await foreach (var ev in client.SubscribeAsync(new[] { "alert.*" }, cts.Token))
+{
+    Console.WriteLine($"received: {ev.Topic} / {ev.Title}");
+    break;
+}
+
+// Configure a platform in code
+await client.UpsertPlatformAsync("ding-alert", "dingtalk",
+    "https://oapi.dingtalk.com/robot/send?access_token=xxx",
+    secret: "SECxxx", topics: new[] { "alert" });
+```
+
+`NotifyClient` implements `IDisposable`; `timeout` (10s by default) is a per-call timeout —
+long-lived subscriptions are not affected. After changing the proto, sync the copy with
+`./scripts/gen-protos.sh csharp`. See [`sdks/csharp/README.md`](../sdks/csharp/README.md)
+for the full reference.
+
+### 5.6 Spring Boot (Auto-Configuration)
 
 The repo ships a starter: `sdks/spring-boot` (`io.github.huangwenfu750:notifyhub-spring-boot-starter`).
 
@@ -513,7 +563,7 @@ local echo service so you can see the delivered JSON end to end).
 > `CommandLineRunner`), so messages sent from startup tasks are still received; but establishing the
 > gRPC stream still takes tens of milliseconds — in one-shot tasks, sleep 300ms before publishing.
 
-### 5.6 Raw gRPC (no SDK)
+### 5.7 Raw gRPC (no SDK)
 
 Any language with gRPC support can call `proto/notify/v1/notify.proto` directly (fully-qualified
 methods `notify.v1.Notify/*`); just attach the `x-api-token` metadata entry on every call:
@@ -526,8 +576,8 @@ grpcurl -plaintext localhost:9987 notify.v1.Notify/Ping
 
 For high-frequency batches use the bidi stream `PublishStream`: an error in one message (empty
 topic, unknown platform) **does not break the stream** — it returns `accepted=false, error="..."`.
-All four SDKs wrap it: Java (`publishStream` / `publishBatch`), Python (`publish_batch`),
-TypeScript (`publishBatch`), Go (`PublishBatch`).
+All five SDKs wrap it: Java (`publishStream` / `publishBatch`), Python (`publish_batch`),
+TypeScript (`publishBatch`), Go (`PublishBatch`), C# (`PublishBatchAsync`).
 
 ---
 

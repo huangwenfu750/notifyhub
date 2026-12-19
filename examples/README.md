@@ -10,6 +10,7 @@
 | Python | `python/publish.py` | 先 `pip install -e ../sdks/python`，再 `python publish.py` |
 | Node/TS | `node/publish.js` | 先 `cd ../sdks/typescript && npm run build`，再 `node publish.js` |
 | Go | `go/publish.go` | `cd go && go mod tidy && go run .` |
+| C# | `../sdks/csharp/README.md` | `dotnet add package NotifyHub.Client`，按 README 示例调用 |
 | Spring Boot | `spring-boot/` | 独立 Gradle 工程；先 `gradle publishNotifyHubToMavenLocal`，再 `cd spring-boot && gradle bootRun` |
 
 以下示例假设服务端运行于 `localhost:9987`、token 为 `ntf_xxx`。

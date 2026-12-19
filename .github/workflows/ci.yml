@@ -34,17 +34,26 @@ jobs:
         with:
           go-version: '1.22'
 
-      # TS SDK 用 @grpc/proto-loader 加载自己那份副本，不同步会静默用旧契约
-      - name: 校验 proto 副本与主契约一致
-        run: diff proto/notify/v1/notify.proto sdks/typescript/proto/notify/v1/notify.proto
+      - name: .NET 8
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
 
-      # npm / PyPI 的包里要带许可证，所以两个 SDK 各存一份副本
+      # TS SDK 用 @grpc/proto-loader 加载自己那份副本，C# SDK 构建时从副本生成 stub，
+      # 不同步会静默用旧契约
+      - name: 校验 proto 副本与主契约一致
+        run: |
+          diff proto/notify/v1/notify.proto sdks/typescript/proto/notify/v1/notify.proto
+          diff proto/notify/v1/notify.proto sdks/csharp/proto/notify/v1/notify.proto
+
+      # npm / PyPI / NuGet 的包里要带许可证，所以各 SDK 存一份副本
       - name: 校验许可证副本一致
         run: |
           diff LICENSE sdks/typescript/LICENSE
           diff LICENSE sdks/python/LICENSE
+          diff LICENSE sdks/csharp/LICENSE
 
-      # 版本号散在 10 处，漏改一处就会出现「包是新版、服务端报旧版」
+      # 版本号散在 11 处，漏改一处就会出现「包是新版、服务端报旧版」
       - name: 校验版本号一致
         run: python scripts/check-versions.py
 
@@ -71,6 +80,12 @@ jobs:
 
       - name: 构建 TypeScript SDK
         run: cd sdks/typescript && npm install && npm run build
+
+      - name: 构建 C# SDK（含 pack 校验产物）
+        run: |
+          cd sdks/csharp
+          dotnet build -c Release
+          dotnet pack -c Release --no-build -o ../../build/nuget
 
       - name: 跨语言烟雾测试（Java / Python / Node / Go）
         run: |

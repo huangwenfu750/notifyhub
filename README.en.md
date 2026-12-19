@@ -22,7 +22,7 @@ Push platforms are configured either through a **YAML config file** or from **co
 
 ## Features
 
-- **Multi-language**: proto3 + gRPC protocol; official SDKs for Java, Python, TypeScript/JS and Go (see `sdks/`)
+- **Multi-language**: proto3 + gRPC protocol; official SDKs for Java, Python, TypeScript/JS, Go and C# (see `sdks/`)
 - **Spring Boot ready**: `notifyhub-spring-boot-starter` — set host/port/token in `application.yml`, inject `NotifyHubTemplate` and go
 - **Publish / subscribe**: `Publish` pushes to platforms and broadcasts; `Subscribe` receives a server stream (wildcards `*`/`#`, at-most-once)
 - **Pluggable push platforms**: YAML config file, Admin RPC from code, token authentication
@@ -98,6 +98,11 @@ await client.publish("alert", "Deployment finished", "v1.2.0 is live");
 client, _ := notifyhub.New("localhost:9987", notifyhub.WithToken("ntf_xxx"))
 client.Publish(ctx, "alert", "Deployment finished", "v1.2.0 is live")
 ```
+```csharp
+// C# (sdks/csharp, dotnet add package NotifyHub.Client)
+using var client = new NotifyClient("localhost:9987", token: "ntf_xxx");
+await client.PublishAsync("alert", "Deployment finished", "v1.2.0 is live");
+```
 ```java
 // Spring Boot (sdks/spring-boot): configure host/port/token in application.yml, then inject
 notify.publish("alert", "Deployment finished", "v1.2.0 is live");
@@ -137,6 +142,7 @@ The step-by-step guide lives in [docs/usage.en.md](docs/usage.en.md) (Spring Boo
 | Spring Boot | `implementation("io.github.huangwenfu750:notifyhub-spring-boot-starter:0.1.1")` | ✅ on Maven Central (since 0.1.1) |
 | TypeScript / JS | `npm i notifyhub-client` | ✅ published (npm 0.1.1) |
 | Python | `pip install notifyhub-client` | ✅ published (PyPI 0.1.1) |
+| C# / .NET | `dotnet add package NotifyHub.Client` | 🧪 implemented, awaiting release (needs `NUGET_API_KEY`) |
 
 > If `pip install` reports `No matching distribution found` while the version does exist on PyPI,
 > your mirror has not synced yet (`mirrors.aliyun.com` is measurably behind for new packages).

@@ -3,7 +3,7 @@
 > English: [usage.en.md](usage.en.md)
 
 > 面向第一次上手的人：从"启动服务端"到"四种语言发通知、收通知、动态配置平台"，以及排错速查。
-> Spring Boot 用户可直接看 [第 5.5 节](#55-spring-boot自动配置)。
+> Spring Boot 用户可直接看 [第 5.6 节](#56-spring-boot自动配置)。
 > 配套文档：[`config.md`](config.md)（配置项手册）、[`protocol.md`](protocol.md)（gRPC 契约与投递语义）、[`../README.md`](../README.md)（总览）。
 
 ---
@@ -227,7 +227,7 @@ client.subscribe(["deadletter"], lambda e: print("投递失败:", e.params))
 
 ---
 
-## 5. 四种语言 SDK
+## 5. 五种语言 SDK
 
 > 约定：服务端 `localhost:9987`，token `ntf_xxx`。
 > 所有 SDK 都是**薄封装**：token 通过 gRPC metadata `x-api-token` 注入，底层就是 proto 里的那 6 个方法。
@@ -416,7 +416,56 @@ client.UpsertPlatform(ctx, &v1.PlatformConfig{
 > Go stub 需要生成（`sdks/go/gen` 不入仓库），生成后即可编译。
 > 插件走 `go install`，若 `proxy.golang.org` 不可达，脚本会自动回落 `goproxy.cn`。
 
-### 5.5 Spring Boot（自动配置）
+### 5.5 C# / .NET
+
+```bash
+dotnet add package NotifyHub.Client
+```
+
+NuGet 包里是编译好的程序集（stub 由 `Grpc.Tools` 在 SDK 构建时生成），装完直接用，
+无需代码生成步骤。要求 .NET 8.0 或更高版本。
+
+```csharp
+using NotifyHub.Sdk;
+using V1 = Notify.V1;   // gRPC 生成的消息类型
+
+using var client = new NotifyClient("localhost:9987", token: "ntf_xxx");
+
+// 健康检查（免鉴权）
+var pong = await client.PingAsync();
+Console.WriteLine(pong.Version);
+
+// 发布
+var ack = await client.PublishAsync("alert", "部署完成", "v1.2.0 上线",
+    new PublishOptions { DedupKey = "deploy-v1.2.0" });
+Console.WriteLine(ack.Accepted);
+
+// 批量发布（双向流，单条失败不中断）
+var acks = await client.PublishBatchAsync(new[]
+{
+    new V1.PublishRequest { Topic = "alert.db", Title = "t1" },
+    new V1.PublishRequest { Title = "缺 topic 的非法请求" },  // -> Accepted=false, Error=...
+});
+
+// 订阅（通配符），退出 foreach 或取消 token 即退订
+using var cts = new CancellationTokenSource();
+await foreach (var ev in client.SubscribeAsync(new[] { "alert.*" }, cts.Token))
+{
+    Console.WriteLine($"收到: {ev.Topic} / {ev.Title}");
+    break;
+}
+
+// 代码配置推送平台
+await client.UpsertPlatformAsync("ding-alert", "dingtalk",
+    "https://oapi.dingtalk.com/robot/send?access_token=xxx",
+    secret: "SECxxx", topics: new[] { "alert" });
+```
+
+`NotifyClient` 实现 `IDisposable`；`timeout`（默认 10 秒）是单次调用超时，订阅长流不受限制。
+改了 proto 后用 `./scripts/gen-protos.sh csharp` 同步副本。完整说明见
+[`sdks/csharp/README.md`](../sdks/csharp/README.md)。
+
+### 5.6 Spring Boot（自动配置）
 
 仓库自带 starter：`sdks/spring-boot`（`io.github.huangwenfu750:notifyhub-spring-boot-starter`）。
 
@@ -477,7 +526,7 @@ public void onNotify(NotifyEvent e) { log.warn("{} {}", e.getTopic(), e.getTitle
 > 踩坑提醒：starter 的订阅挂在 Spring 的 `ApplicationStartedEvent` 上（早于 `CommandLineRunner`），
 > 所以启动任务里发出的消息也能收到；但 gRPC 流建立仍有几十毫秒延迟，一次性任务里建议先 sleep 300ms 再发。
 
-### 5.6 直接用 gRPC（无 SDK）
+### 5.7 直接用 gRPC（无 SDK）
 
 任何支持 gRPC 的语言都能直接调 `proto/notify/v1/notify.proto`（包的完整方法名 `notify.v1.Notify/*`），只需每次调用带上 metadata `x-api-token`：
 
@@ -488,8 +537,8 @@ grpcurl -plaintext localhost:9987 notify.v1.Notify/Ping
 ```
 
 批量高频场景用双向流 `PublishStream`：一条错误（topic 为空、平台不存在）**不中断流**，而是回执 `accepted=false, error="..."`。
-四语言 SDK 均已封装：Java（`publishStream` / `publishBatch`）、Python（`publish_batch`）、
-TypeScript（`publishBatch`）、Go（`PublishBatch`）。
+五语言 SDK 均已封装：Java（`publishStream` / `publishBatch`）、Python（`publish_batch`）、
+TypeScript（`publishBatch`）、Go（`PublishBatch`）、C#（`PublishBatchAsync`）。
 
 ---
 

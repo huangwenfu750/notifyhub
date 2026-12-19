@@ -68,7 +68,7 @@ $ client.subscribe(["alert.*"], handler)
       { name: 'Admin', desc: '运行时配置平台' },
     ],
     internals: ['队列', '重试', '限流', '去重', '死信'],
-    clients: ['Java', 'Go', 'Python', 'JS / TS', 'Spring Boot'],
+    clients: ['Java', 'Go', 'Python', 'JS / TS', 'C#', 'Spring Boot'],
     platforms: ['钉钉机器人', '企业微信机器人', '飞书机器人', '通用 Webhook'],
     tagGrpc: 'gRPC · x-api-token',
     tagTopic: 'topic 通配',
@@ -82,8 +82,8 @@ $ client.subscribe(["alert.*"], handler)
       {
         icon: ICONS.globe,
         title: '多语言 SDK',
-        desc: '协议为 proto3 + gRPC，官方 SDK 覆盖 Java、Python、TypeScript/JS、Go；任何支持 gRPC 的语言都能自己对接。',
-        tags: ['Java', 'Python', 'TypeScript', 'Go'],
+        desc: '协议为 proto3 + gRPC，官方 SDK 覆盖 Java、Python、TypeScript/JS、Go、C#；任何支持 gRPC 的语言都能自己对接。',
+        tags: ['Java', 'Python', 'TypeScript', 'Go', 'C#'],
       },
       {
         icon: ICONS.bolt,
@@ -120,7 +120,7 @@ $ client.subscribe(["alert.*"], handler)
 
   sdk: {
     eyebrow: 'SDK',
-    title: '五种语言，一套调用',
+    title: '六种语言，一套调用',
     desc: '语义完全一致：连上服务、按 topic 发布、按需订阅。下面每段代码都能直接跑，只改地址和 token。',
     installLabel: '安装',
     tabs: [
@@ -164,6 +164,15 @@ await client.publish("alert", "部署完成", "v1.2.0 上线");`,
         code: `// Go（sdks/go）
 client, _ := notifyhub.New("localhost:9987", notifyhub.WithToken("ntf_xxx"))
 client.Publish(ctx, "alert", "部署完成", "v1.2.0 上线")`,
+      },
+      {
+        id: 'csharp',
+        label: 'C#',
+        lang: 'csharp',
+        install: 'dotnet add package NotifyHub.Client',
+        code: `// C#（sdks/csharp）
+using var client = new NotifyClient("localhost:9987", token: "ntf_xxx");
+await client.PublishAsync("alert", "部署完成", "v1.2.0 上线");`,
       },
       {
         id: 'spring',
@@ -267,6 +276,7 @@ docker compose up --build -d
       { lang: 'Spring Boot', cmd: 'implementation("io.github.huangwenfu750:notifyhub-spring-boot-starter:0.1.1")', note: 'Maven Central' },
       { lang: 'TypeScript / JS', cmd: 'npm i notifyhub-client', note: 'npm' },
       { lang: 'Python', cmd: 'pip install notifyhub-client', note: 'PyPI' },
+      { lang: 'C# / .NET', cmd: 'dotnet add package NotifyHub.Client', note: 'NuGet（待发版）' },
     ],
   },
 

@@ -2,7 +2,8 @@
 # 生成各语言 gRPC stub。
 # 用法:
 #   ./scripts/gen-protos.sh            # 默认生成 Java（server 与 java sdk 共用）
-#   ./scripts/gen-protos.sh java go    # 指定语言: java | python | go
+#   ./scripts/gen-protos.sh java go    # 指定语言: java | python | go | csharp
+#   ./scripts/gen-protos.sh csharp     # 同步 C# SDK 的 proto 副本（stub 由 Grpc.Tools 构建时生成）
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -174,11 +175,21 @@ gen_go() {
   echo ">> Go stub 已生成: sdks/go/gen"
 }
 
+gen_csharp() {
+  # C# 的 gRPC stub 由 Grpc.Tools 在 dotnet build 时从 proto 副本生成，不入库；
+  # 这里只负责把主契约同步到副本，避免两边不一致。
+  local OUT="$ROOT/sdks/csharp/proto/notify/v1"
+  mkdir -p "$OUT"
+  cp "$PROTO_DIR/notify/v1/notify.proto" "$OUT/notify.proto"
+  echo ">> C# proto 副本已同步: sdks/csharp/proto/notify/v1/notify.proto"
+}
+
 for lang in "${GEN_LANGS[@]}"; do
   case "$lang" in
     java)   gen_java ;;
     python) gen_python ;;
     go)     gen_go ;;
-    *)      echo "未知语言: $lang（支持 java|python|go）" >&2; exit 1 ;;
+    csharp) gen_csharp ;;
+    *)      echo "未知语言: $lang（支持 java|python|go|csharp）" >&2; exit 1 ;;
   esac
 done

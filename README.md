@@ -22,7 +22,7 @@
 
 ## 特性
 
-- **多语言**：协议为 proto3 + gRPC；官方 SDK：Java、Python、TypeScript/JS、Go（见 `sdks/`）
+- **多语言**：协议为 proto3 + gRPC；官方 SDK：Java、Python、TypeScript/JS、Go、C#（见 `sdks/`）
 - **Spring Boot 开箱即用**：`notifyhub-spring-boot-starter`，`application.yml` 里配 host/port/token，注入 `NotifyHubTemplate` 即用
 - **发布 / 订阅**：`Publish` 推送到平台并广播，`Subscribe` 服务端流式接收（通配符 `*`/`#`、至多一次）
 - **推送平台即插即配**：YAML 配置文件、Admin RPC 代码配置、token 鉴权
@@ -98,6 +98,11 @@ await client.publish("alert", "部署完成", "v1.2.0 上线");
 client, _ := notifyhub.New("localhost:9987", notifyhub.WithToken("ntf_xxx"))
 client.Publish(ctx, "alert", "部署完成", "v1.2.0 上线")
 ```
+```csharp
+// C#（sdks/csharp，dotnet add package NotifyHub.Client）
+using var client = new NotifyClient("localhost:9987", token: "ntf_xxx");
+await client.PublishAsync("alert", "部署完成", "v1.2.0 上线");
+```
 ```java
 // Spring Boot（sdks/spring-boot）：application.yml 配 host/port/token，直接注入
 notify.publish("alert", "部署完成", "v1.2.0 上线");
@@ -136,6 +141,7 @@ client.upsert_platform(
 | Spring Boot | `implementation("io.github.huangwenfu750:notifyhub-spring-boot-starter:0.1.1")` | ✅ 已在 Maven Central（0.1.1 起） |
 | TypeScript / JS | `npm i notifyhub-client` | ✅ 已发布（npm 0.1.1） |
 | Python | `pip install notifyhub-client` | ✅ 已发布（PyPI 0.1.1） |
+| C# / .NET | `dotnet add package NotifyHub.Client` | 🧪 已实现，待发版（需配置 `NUGET_API_KEY`） |
 
 > 若 `pip install` 报 `No matching distribution found`，而 PyPI 上确实已有该版本，基本是国内镜像还没同步
 > （实测 `mirrors.aliyun.com` 对新包会滞后）。指定官方源即可绕开：

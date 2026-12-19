@@ -162,8 +162,8 @@ export default {
         id: 'sdk',
         title: '4. 各语言 SDK',
         blocks: [
-          { type: 'p', text: '官方 SDK 覆盖 Java、Python、TypeScript/JS、Go，外加 Spring Boot Starter。所有 SDK 都是薄封装：token 通过 gRPC metadata x-api-token 注入，底层就是 proto 里的那 6 个方法。' },
-          { type: 'note', text: '首屏的 SDK 区块有五种语言的可运行示例；各语言完整用法（含订阅、Admin、错误处理）见仓库内 docs/usage.md 第 5 节。' },
+          { type: 'p', text: '官方 SDK 覆盖 Java、Python、TypeScript/JS、Go、C#，外加 Spring Boot Starter。所有 SDK 都是薄封装：token 通过 gRPC metadata x-api-token 注入，底层就是 proto 里的那 6 个方法。' },
+          { type: 'note', text: '首屏的 SDK 区块有六种语言的可运行示例；各语言完整用法（含订阅、Admin、错误处理）见仓库内 docs/usage.md 第 5 节。' },
           {
             type: 'table',
             head: ['语言', '安装', '来源'],
@@ -173,6 +173,7 @@ export default {
               ['Spring Boot', 'implementation("io.github.huangwenfu750:notifyhub-spring-boot-starter:0.1.1")', 'Maven Central'],
               ['TypeScript / JS', 'npm i notifyhub-client', 'npm'],
               ['Python', 'pip install notifyhub-client', 'PyPI'],
+              ['C#', 'dotnet add package NotifyHub.Client', 'NuGet（待发版）'],
             ],
           },
         ],
