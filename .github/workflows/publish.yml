@@ -38,8 +38,15 @@ jobs:
           fi
           echo "//registry.npmjs.org/:_authToken=$NPM_TOKEN" > "$HOME/.npmrc"
           cd sdks/typescript
-          # npm 不允许覆盖已发布的版本号，重跑同一个版本必然 403。
-          # 这属于「已经发过了」，按成功处理，否则每次重跑工作流都是一片红。
+          # npm 不允许覆盖已发布的版本号。发布前先查公开 registry：
+          # 已存在就跳过——不能只靠 publish 的报错文本判断，granular token 无读权限时
+          # npm 会用 404「not in this registry」掩盖 403「already published」。
+          VER="$(node -p "require('./package.json').version")"
+          NAME="$(node -p "require('./package.json').name")"
+          if [ "$(curl -s -o /dev/null -w '%{http_code}' "https://registry.npmjs.org/${NAME}/${VER}")" = "200" ]; then
+            echo "::warning::${NAME}@${VER} 已在 npm 上，跳过发布（npm 不允许覆盖同名版本）"
+            exit 0
+          fi
           set +e
           OUT="$(npm publish --access public 2>&1)"
           CODE=$?
